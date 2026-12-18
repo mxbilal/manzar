@@ -12,6 +12,7 @@
 
 import { AlertCircle, Circle, Film, FolderOpen, Upload, X } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
+import startWallpaper from "@/assets/start-wallpaper.jpg";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useScopedT } from "@/contexts/I18nContext";
 import { useProjectStore } from "@/lib/ai-edition/store/projectStore";
@@ -30,12 +31,12 @@ interface EditorEmptyStateProps {
 	onRecord?: () => void;
 }
 
-/** What a finished recording looks like: the screen on the default wallpaper (`start.jpg` is a
- *  small copy of it), you in the corner. */
+/** What a finished recording looks like: the screen on the default wallpaper (a small
+ *  copy, bundled: the packaged app keeps `wallpapers/` outside the page), you in the corner. */
 function StartPicture() {
 	return (
 		<div className={styles.startPicture} aria-hidden="true">
-			<img src="./wallpapers/start.jpg" alt="" className={styles.startWallpaper} />
+			<img src={startWallpaper} alt="" className={styles.startWallpaper} />
 			<div className={styles.startScreen}>
 				<div className={styles.startScreenBar}>
 					<i />
