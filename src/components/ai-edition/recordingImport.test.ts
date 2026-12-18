@@ -295,6 +295,32 @@ describe("what the recording import leaves on the undo stack", () => {
 		expect(past).toHaveLength(0);
 	});
 
+	it("puts the camera where its circle was left when the video's metadata seeds the clip first", async () => {
+		const api = stubElectronApi(SCREEN_PATH);
+		const session = normalizeRecordingSession({
+			screenVideoPath: SCREEN_PATH,
+			webcamVideoPath: "/recordings/recording-1-webcam.webm",
+			createdAt: 0,
+			screenDurationMs: 4000,
+		});
+		api.getCurrentRecordingSession.mockResolvedValue({ success: true, session } as never);
+		api.setCurrentRecordingSession.mockImplementationOnce(async () => {
+			await runLoadedMetadataWrite(4, "asset_1", PROJECT_ID);
+			return { success: true };
+		});
+		Object.assign(api, { getCameraPreviewAnchor: vi.fn(async () => "top-left") });
+
+		await importPendingRecording();
+
+		const document = useProjectStore.getState().document;
+		expect(document?.timeline.clips).toHaveLength(1);
+		expect(getEditorSettings(document).webcamAnchor).toBe("top-left");
+		expect(bridge.save.mock.lastCall?.[0]).toMatchObject({
+			legacyEditor: { webcamAnchor: "top-left" },
+		});
+		expect(past).toHaveLength(0);
+	});
+
 	it("leaves it empty: the user has not edited anything yet", async () => {
 		await importPendingRecording();
 

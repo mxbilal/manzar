@@ -30,11 +30,12 @@ interface EditorEmptyStateProps {
 	onRecord?: () => void;
 }
 
-/** What a finished recording looks like: the screen on a wallpaper, you in the corner. */
+/** What a finished recording looks like: the screen on the default wallpaper (`start.jpg` is a
+ *  small copy of it), you in the corner. */
 function StartPicture() {
 	return (
 		<div className={styles.startPicture} aria-hidden="true">
-			<img src="./wallpapers/thumbs/wallpaper1.jpg" alt="" className={styles.startWallpaper} />
+			<img src="./wallpapers/start.jpg" alt="" className={styles.startWallpaper} />
 			<div className={styles.startScreen}>
 				<div className={styles.startScreenBar}>
 					<i />

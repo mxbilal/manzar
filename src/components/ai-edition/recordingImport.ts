@@ -22,7 +22,7 @@ import {
 	PLACEHOLDER_DURATION_SEC,
 } from "@/lib/ai-edition/document/timeline";
 import type { AxcutDocument } from "@/lib/ai-edition/schema";
-import { patchEditorSettings } from "@/lib/ai-edition/store/editorSettings";
+import { getEditorSettings, patchEditorSettings } from "@/lib/ai-edition/store/editorSettings";
 import {
 	DOCUMENT_SAVES_WAIT_TIMEOUT_MS,
 	saveWithDeadline,
@@ -375,6 +375,30 @@ export async function maybeSaveFreshRecordingAutoZooms(
 }
 
 /**
+ * The camera lands in the video where its circle was left on the screen.
+ *
+ * On its own, not with the timeline seed: the video's metadata often arrives first and seeds the
+ * clip itself, and its save can also overtake this one, so a lost save is tried again on the
+ * document that won. Only a position: no failure here may cost the import.
+ */
+async function placeCameraAtItsCircle(projectId: string): Promise<void> {
+	try {
+		const anchor = await window.electronAPI?.getCameraPreviewAnchor?.();
+		if (!anchor) return;
+		for (let attempt = 0; attempt < 5; attempt++) {
+			const { document, saveDocument } = useProjectStore.getState();
+			if (document?.project.id !== projectId) return;
+			if (getEditorSettings(document).webcamAnchor === anchor) return;
+			const placed = patchEditorSettings(document, { webcamAnchor: anchor });
+			if (await saveDocument(placed, { history: false, protectLiveEdits: true })) return;
+		}
+		console.warn("[recording] the camera circle's corner could not be saved");
+	} catch (error) {
+		console.warn("[recording] could not place the camera at its circle's corner:", error);
+	}
+}
+
+/**
  * Imports the recording the HUD handed over into a new project, and consumes the
  * hand-off so it is imported exactly once.
  *
@@ -459,21 +483,13 @@ export async function importPendingRecording(
 				origin: "system",
 				reason: "Auto-imported recording",
 			});
-			// The camera lands in the video where its circle was left on the screen.
-			const anchor = result.session?.webcamVideoPath
-				? await api.getCameraPreviewAnchor?.().catch((error: unknown) => {
-						// Only a position: the default corner beats losing the import.
-						console.warn("[recording] could not read the camera circle's corner:", error);
-						return undefined;
-					})
-				: undefined;
-			const placed = anchor ? patchEditorSettings(seeded, { webcamAnchor: anchor }) : seeded;
-			const saved = await saveDocument(placed, { history: false, protectLiveEdits: true });
+			const saved = await saveDocument(seeded, { history: false, protectLiveEdits: true });
 			// A save superseded by an edit or project switch also returns false.
 			if (!saved && useProjectStore.getState().document === doc) {
 				throw new Error("Failed to save the recording timeline");
 			}
 		}
+		if (result.session?.webcamVideoPath) await placeCameraAtItsCircle(created.project.id);
 		if (pending) pending.seeding = false;
 		const latest = useProjectStore.getState().document;
 		if (latest) {
