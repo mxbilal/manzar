@@ -88,9 +88,17 @@ if (!fs.existsSync(path.join(macFfmpegDir, "include"))) {
 	);
 }
 
-const cargo = path.join(os.homedir(), ".cargo", "bin", "cargo");
-if (!fs.existsSync(cargo)) {
-	throw new Error(`cargo not found at ${cargo}. Install Rust (https://rustup.rs) first.`);
+// rustup's own installer puts cargo in ~/.cargo/bin; Homebrew's rustup only puts it on the PATH.
+const cargo = [
+	path.join(os.homedir(), ".cargo", "bin"),
+	...(process.env.PATH ?? "").split(path.delimiter).filter(Boolean),
+]
+	.map((dir) => path.join(dir, "cargo"))
+	.find((file) => fs.existsSync(file));
+if (!cargo) {
+	throw new Error(
+		"cargo not found in ~/.cargo/bin or on the PATH. Install Rust (https://rustup.rs) first.",
+	);
 }
 
 // cwd = crates/ so cargo picks up crates/.cargo/config.toml, same as the Windows script.

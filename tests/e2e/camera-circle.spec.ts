@@ -55,6 +55,12 @@ test("the camera circle opens bottom right, moves, snaps, resizes and hides", as
 				status: "granted",
 			}));
 		});
+		// The circle only shows beside a visible bar, and HEADLESS keeps the bar hidden.
+		await app.evaluate(({ BrowserWindow }) => {
+			BrowserWindow.getAllWindows()
+				.find((w) => w.webContents.getURL().includes("windowType=hud-overlay"))
+				?.showInactive();
+		});
 		const camera = bar.getByTestId("launch-webcam-button");
 		await expect(camera).toBeVisible();
 		if ((await camera.getAttribute("aria-pressed")) !== "true") await camera.click();
