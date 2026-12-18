@@ -38,7 +38,7 @@ describe("Windows native camera preview", () => {
 			width: 2,
 			height: 2,
 		});
-		expect(onFrame).toHaveBeenCalledWith("data:image/jpeg;base64,anBlZw==", 1);
+		expect(onFrame).toHaveBeenCalledWith("data:image/jpeg;base64,anBlZw==");
 		stop();
 		await vi.advanceTimersByTimeAsync(1000);
 		expect(onFrame).toHaveBeenCalledOnce();
@@ -75,9 +75,9 @@ describe("Windows native camera preview", () => {
 			.mockResolvedValue(frame());
 		const onFrame = vi.fn();
 		const stop = watchWindowsCameraPreview("latest.bmp", onFrame);
-		await vi.advanceTimersByTimeAsync(500);
+		await vi.advanceTimersByTimeAsync(125);
 		expect(onFrame).not.toHaveBeenCalled();
-		await vi.advanceTimersByTimeAsync(100);
+		await vi.advanceTimersByTimeAsync(25);
 		expect(onFrame).toHaveBeenCalledOnce();
 		stop();
 	});

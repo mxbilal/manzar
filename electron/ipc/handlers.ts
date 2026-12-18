@@ -192,11 +192,12 @@ import {
 	shouldPersistSelectedSource,
 } from "../recording-source-settings";
 import { getSttManager } from "../stt";
-import { countToolCall } from "../usage-ping";
 import { usesWaylandBackend } from "../wayland";
 import {
 	createCameraPreviewWindow,
 	createRunnerWindow,
+	dragCameraPreviewWindow,
+	getCameraPreviewAnchor,
 	getCameraPreviewWindow,
 	parkCameraPreviewWindow,
 	resizeCameraPreviewWindow,
@@ -278,7 +279,7 @@ function withDeadline<T>(work: Promise<T>, ms: number, message: string): Promise
 const keepEffectImage: ShaderEffectImageStore = (file) =>
 	storeEffectImage(file, RECORDINGS_DIR, (image) => {
 		const ffmpeg = resolveFfmpeg();
-		if (!ffmpeg) throw new Error("OpenScreen found no ffmpeg to read the image with.");
+		if (!ffmpeg) throw new Error("Manzar found no ffmpeg to read the image with.");
 		return probeImageSize(ffmpeg, image);
 	});
 
@@ -2635,9 +2636,14 @@ export function registerIpcHandlers(
 			cameraPreview.restoreCapture(token);
 		}
 	});
-	ipcMain.handle("camera-preview:frame", (event, jpeg: unknown, aspectRatio: unknown) =>
-		cameraPreview.frame(event.sender, jpeg, aspectRatio),
+	ipcMain.handle("camera-preview:frame", (event, jpeg: unknown) =>
+		cameraPreview.frame(event.sender, jpeg),
 	);
+	ipcMain.handle("camera-preview:drag", (event, phase: unknown) => {
+		const circle = cameraPreview.ownWindow(event.sender);
+		if (circle) dragCameraPreviewWindow(circle, phase);
+	});
+	ipcMain.handle("camera-preview:anchor", () => getCameraPreviewAnchor());
 	ipcMain.handle("camera-preview:hide", (event) => cameraPreview.hide(event.sender));
 	ipcMain.handle("camera-preview:resize", (event, diameter: unknown) =>
 		cameraPreview.resize(event.sender, diameter),
@@ -3315,10 +3321,10 @@ export function registerIpcHandlers(
 				if (mailbox) {
 					const activeMailbox = mailbox;
 					const hud = getMainWindow();
-					const stopPreview = watchWindowsCameraPreview(activeMailbox.file, (jpeg, ratio) => {
+					const stopPreview = watchWindowsCameraPreview(activeMailbox.file, (jpeg) => {
 						// A helper the take has let go of may still be alive: never relay its frames.
 						if (proc !== nativeWindowsCaptureProcess) return stopPreview();
-						if (hud && !hud.isDestroyed()) cameraPreview.frame(hud.webContents, jpeg, ratio);
+						if (hud && !hud.isDestroyed()) cameraPreview.frame(hud.webContents, jpeg);
 					});
 					proc.once("close", () => {
 						stopPreview();
@@ -5211,7 +5217,7 @@ export function registerIpcHandlers(
 			}
 			// Validate extension and readability
 			if (path.extname(filePath).toLowerCase() !== `.${PROJECT_FILE_EXTENSION}`) {
-				return { success: false, message: "Not an Openscreen project file" };
+				return { success: false, message: "Not an Manzar project file" };
 			}
 			const stats = await fs.stat(filePath).catch(() => null);
 			if (!stats?.isFile()) {
@@ -5538,8 +5544,6 @@ export function registerIpcHandlers(
 			if (media && hasAllowedImportMediaExtension(media)) approveFilePath(media);
 		},
 		makeStill: (imagePath, holdSec) => ensureStillClip(imagePath, holdSec, RECORDINGS_DIR),
-		// The tool's name and nothing of the call, for the daily count to carry.
-		onToolCall: (name) => countToolCall(app.getPath("userData"), getInstallChannel(), name),
 	};
 	// One runner, so one queue and one checkpoint store, for the in-app server and every
 	// `openscreen mcp` the app answers through its channel (app-channel.ts, started by main.ts).

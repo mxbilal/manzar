@@ -75,14 +75,6 @@ import { RecordingsDirManager } from "./recording/recordingsDirManager";
 import { offersStarPrompt, REPO_URL, storeReviewUrl } from "./star-prompt";
 import { registerSttIpc, shutdownStt } from "./stt";
 import { checkLatestRelease } from "./update-checker";
-import {
-	doNotTrack,
-	loadUsagePingState,
-	recordFirstEditorExport,
-	sendUsagePing,
-	setUsagePingEnabled,
-	USAGE_PING_INTERVAL_MS,
-} from "./usage-ping";
 import { configureWaylandSupport } from "./wayland";
 import {
 	createCountdownOverlayWindow,
@@ -207,7 +199,7 @@ const isMac = process.platform === "darwin";
 const trayIconSize = isMac ? 16 : 24;
 
 // Tray Icons
-const defaultTrayIcon = getTrayIcon(isMac ? "trayTemplate.png" : "openscreen.png", trayIconSize);
+const defaultTrayIcon = getTrayIcon(isMac ? "trayTemplate.png" : "manzar.png", trayIconSize);
 if (isMac) defaultTrayIcon.setTemplateImage(true);
 const recordingTrayIcon = getTrayIcon("rec-button.png", trayIconSize);
 
@@ -282,7 +274,7 @@ function setupApplicationMenu() {
 			submenu: [
 				{
 					role: "about",
-					label: mainT("common", "actions.about") || "About OpenScreen",
+					label: mainT("common", "actions.about") || "About Manzar",
 				},
 				{
 					label: mainT("common", "actions.permissions") || "Permissions…",
@@ -319,7 +311,7 @@ function setupApplicationMenu() {
 				{ type: "separator" },
 				{
 					role: "hide",
-					label: mainT("common", "actions.hide") || "Hide OpenScreen",
+					label: mainT("common", "actions.hide") || "Hide Manzar",
 				},
 				{
 					role: "hideOthers",
@@ -455,7 +447,7 @@ function setupApplicationMenu() {
 						]
 					: []),
 				{
-					label: mainT("common", "actions.about") || "About OpenScreen",
+					label: mainT("common", "actions.about") || "About Manzar",
 					click: runAboutDialog,
 				},
 				{ type: "separator" as const },
@@ -594,7 +586,7 @@ async function presentAboutDialog() {
 	const heading = `${PRODUCT_NAME} ${facts.version}`;
 	const choice = await showMessageBox({
 		type: "info",
-		title: mainT("common", "actions.about") || "About OpenScreen",
+		title: mainT("common", "actions.about") || "About Manzar",
 		message: heading,
 		detail,
 		buttons: [
@@ -733,46 +725,6 @@ async function installWhenReady() {
 		return blocked === null;
 	});
 	if (blocked) await showBlockedInstall(blocked);
-}
-
-let usagePingEnabled = true;
-
-/** Hidden where the ping never runs anyway: a dev build, or DO_NOT_TRACK set. */
-function showUsagePingToggle(): boolean {
-	return getInstallChannel() !== "dev" && !doNotTrack(process.env);
-}
-
-/** The box shows a choice once it is stored: one the disk refused leaves it as it was. */
-async function persistUsagePingEnabled(enabled: boolean) {
-	const userData = app.getPath("userData");
-	while (!setUsagePingEnabled(userData, enabled)) {
-		const choice = await showMessageBox({
-			type: "warning",
-			title: PRODUCT_NAME,
-			message:
-				mainT("common", "usagePing.notSaved") ||
-				"OpenScreen could not save this choice, so it is unchanged.",
-			buttons: [
-				mainT("common", "actions.tryAgain") || "Try Again",
-				mainT("common", "actions.cancel") || "Cancel",
-			],
-			defaultId: 0,
-			cancelId: 1,
-		});
-		if (choice.response !== 0) break;
-	}
-	usagePingEnabled = loadUsagePingState(userData).enabled;
-	updateTrayMenu(isRecording);
-}
-
-function runUsagePing() {
-	void sendUsagePing(app.getPath("userData"), {
-		version: app.getVersion(),
-		os: process.platform,
-		arch: process.arch,
-		channel: getInstallChannel(),
-		surface: "app",
-	});
 }
 
 async function downloadAndInstall(latestVersion: string) {
@@ -1062,21 +1014,6 @@ function updateTrayMenu(recording: boolean = false) {
 							},
 						]
 					: []),
-				...(showUsagePingToggle()
-					? [
-							{
-								label: mainT("common", "actions.usagePing") || "Send Anonymous Usage Count",
-								type: "checkbox" as const,
-								checked: usagePingEnabled,
-								click: (item: Electron.MenuItem) => {
-									// Electron ticks the box before this runs: it shows the stored choice
-									// until the new one is stored.
-									item.checked = usagePingEnabled;
-									void persistUsagePingEnabled(!usagePingEnabled);
-								},
-							},
-						]
-					: []),
 				// The About box's other homes are menu-bar items, and no window this app creates
 				// shows a menu bar: the HUD is frameless (electron/windows.ts), and the editor and
 				// notes windows call setAutoHideMenuBar(true) on Windows and Linux. Without this
@@ -1085,10 +1022,10 @@ function updateTrayMenu(recording: boolean = false) {
 				isMac
 					? {
 							role: "about" as const,
-							label: mainT("common", "actions.about") || "About OpenScreen",
+							label: mainT("common", "actions.about") || "About Manzar",
 						}
 					: {
-							label: mainT("common", "actions.about") || "About OpenScreen",
+							label: mainT("common", "actions.about") || "About Manzar",
 							click: runAboutDialog,
 						},
 				// Right next to About, and reachable without opening any window: this is the
@@ -1289,7 +1226,7 @@ let sttShutdownFinished = false;
 // enough to terminate the long-lived Whisper helper, then re-enter app.quit()
 // with a guard so the second before-quit event can proceed normally. Without
 // this, a normal Cmd+Q orphaned the helper under launchd with the model and GPU
-// resources still resident after every OpenScreen window had gone away.
+// resources still resident after every Manzar window had gone away.
 app.on("before-quit", (event) => {
 	// A check started seconds ago must not settle after the app is gone and try to open a
 	// dialog on a quitting app. Aborting on the FIRST quit is deliberate even though that
@@ -1456,7 +1393,6 @@ appReady?.then(async () => {
 	const starPromptSettings = new AppSettingsStore(app.getPath("userData"));
 
 	ipcMain.handle("star-prompt:export-finished", () => {
-		recordFirstEditorExport(app.getPath("userData"), getInstallChannel());
 		const { successfulExports, dismissed } = starPromptSettings.recordSuccessfulExport();
 		return {
 			offer: offersStarPrompt({
@@ -1537,12 +1473,9 @@ appReady?.then(async () => {
 	// startup time and the channels that cannot use it must not pay for it at
 	// all (see auto-updater.ts getUpdater) — every real update path applies
 	// its settings lazily on first use.
-	usagePingEnabled = loadUsagePingState(app.getPath("userData")).enabled;
 	createTray();
 	updateTrayMenu();
 	startBackgroundUpdateTimer();
-	runUsagePing();
-	setInterval(runUsagePing, USAGE_PING_INTERVAL_MS).unref();
 	configureAboutPanel();
 	setupApplicationMenu();
 	await ensureRecordingsDir();

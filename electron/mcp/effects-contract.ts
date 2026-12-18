@@ -10,7 +10,7 @@ export const EFFECTS_CONTRACT_URI = "openscreen://effects/contract";
 
 export const EFFECTS_NOTE = `Before writing a shader effect with addEffect, read the resource ${EFFECTS_CONTRACT_URI}: the full WGSL contract and two examples.`;
 
-export const EFFECTS_CONTRACT = `# OpenScreen shader effects — WGSL contract 1
+export const EFFECTS_CONTRACT = `# Manzar shader effects — WGSL contract 1
 
 An effect is WGSL that defines one function, called for every pixel of the output:
 
@@ -99,7 +99,7 @@ into the code only when it follows something the shader computes itself (a click
 
 An effect can read one image of its own: a logo, a texture, a mask. Pass its file as \`image\`,
 the absolute path of a PNG or a JPEG, in the \`effect\` of addEffect or to setEffectDefinition
-(\`null\` takes it away). OpenScreen keeps its own copy of the file.
+(\`null\` takes it away). Manzar keeps its own copy of the file.
 
     fn effect(uv: vec2<f32>) -> vec4<f32> {
         let c = frame(uv);

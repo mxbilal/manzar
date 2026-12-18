@@ -1,6 +1,6 @@
-/* OpenScreen design system — light + dark.
+/* Manzar design system — light + dark.
  * Single source of truth for tokens used by the new editor shell.
- * Mint #10b981 is the sole chromatic accent. Red is reserved for
+ * Marigold #f5a83b is the sole chromatic accent. Red is reserved for
  * REC / cut / skip / trim / transcript-highlight only. */
 
 /* :root:root (doubled pseudo-class) deliberately outranks a plain `:root` —
@@ -12,55 +12,55 @@
  * depending on import order. */
 :root:root {
 	/* canvas */
-	--bg: #eaeef3;
-	--bg-grad: radial-gradient(ellipse 1200px 800px at 50% -200px, #ffffff 0%, #f1f5f9 80%);
+	--bg: #ebecee;
+	--bg-grad: #ebecee;
 	--surface: #ffffff;
-	--surface-1: #f1f5f9;
-	--surface-2: #e2e8f0;
-	--surface-3: #cbd5e1;
+	--surface-1: #f3f4f5;
+	--surface-2: #e6e7ea;
+	--surface-3: #d0d2d7;
 	--surface-hi: #ffffff;
-	--surface-warm: #f1f5f9;
+	--surface-warm: #f3f4f5;
 
 	/* lines */
-	--border: #e2e8f0;
-	--border-soft: #e6eaef;
-	--border-hi: #cbd5e1;
-	--border-dark: #0f172a;
+	--border: #e0e2e5;
+	--border-soft: #e8e9ec;
+	--border-hi: #cdd0d5;
+	--border-dark: #1b1e25;
 	/* the shell's rules (under the top bar, above and inside the timeline): on light the plain
 	   borders vanish against white, so they are darker than --border / --border-soft. */
-	--shell-rule: #cbd5e1;
-	--shell-rule-soft: #d3dbe4;
+	--shell-rule: #cdd0d5;
+	--shell-rule-soft: #d8dade;
 
 	/* foreground */
-	--fg: #0f172a;
-	--fg-2: #334155;
-	--fg-emphasis: #020617;
-	--muted: #64748b;
-	--muted-soft: #94a3b8;
-	--meta: #6b7a90;
-	--dim: #b6c2d1;
+	--fg: #1b1e25;
+	--fg-2: #3c414b;
+	--fg-emphasis: #0d0f13;
+	--muted: #656b77;
+	--muted-soft: #969ba5;
+	--meta: #6c727e;
+	--dim: #b9bdc4;
 
 	/* mint brand */
-	--brand: #10b981;
-	--brand-lo: #059669;
-	--brand-glow: rgba(16, 185, 129, 0.35);
-	--brand-soft: rgba(16, 185, 129, 0.10);
-	--accent: #10b981;
-	--accent-on: #04221a;
-	--accent-soft: rgba(16, 185, 129, 0.10);
-	--accent-wash: rgba(16, 185, 129, 0.06);
-	--accent-border: rgba(16, 185, 129, 0.26);
-	--accent-ring: rgba(16, 185, 129, 0.28);
-	--accent-stripe: rgba(16, 185, 129, 0.30);
+	--brand: #f5a83b;
+	--brand-lo: #e3921d;
+	--brand-glow: rgba(245, 168, 59, 0.35);
+	--brand-soft: rgba(245, 168, 59, 0.10);
+	--accent: #f5a83b;
+	--accent-on: #1f1503;
+	/* marigold is a fill; as ink on a light surface it needs this darker shade (5.6:1) */
+	--accent-text: #8f5600;
+	--accent-soft: rgba(245, 168, 59, 0.10);
+	--accent-wash: rgba(245, 168, 59, 0.06);
+	--accent-border: rgba(245, 168, 59, 0.26);
+	--accent-ring: rgba(245, 168, 59, 0.28);
+	--accent-stripe: rgba(245, 168, 59, 0.30);
 
-	/* timeline playhead — deliberately NOT the mint accent. The scrub cursor
-	   crosses every lane, including the accent-coloured zoom pills, so it needs
-	   a hue of its own to stay readable on top of them. One value for both
-	   themes (the dark block doesn't override it): this violet carries against
-	   the light and the dark timeline surfaces alike. */
-	--playhead: #6c55ff;
-	--playhead-glow: rgba(108, 85, 255, 0.68);
-	--playhead-shadow: rgba(108, 85, 255, 0.35);
+	/* timeline playhead — deliberately NOT the marigold accent. The scrub cursor
+	   crosses every lane, including the accent-coloured zoom pills, so it is ink:
+	   the strongest contrast each theme has, and no second hue to compete. */
+	--playhead: var(--fg);
+	--playhead-glow: transparent;
+	--playhead-shadow: rgba(0, 0, 0, 0.28);
 
 	/* legacy shadcn-style aliases → canonical tokens. Referenced by the
 	   TimelinePane / TranscriptEditor / VirtualPreview / NewEditorShell module
@@ -83,14 +83,14 @@
 	--warn-soft: rgba(245, 158, 11, 0.12);
 
 	/* timeline pills */
-	--annotation: #eab308;
-	--annotation-soft: rgba(234, 179, 8, 0.14);
-	--annotation-wash: rgba(234, 179, 8, 0.14);
-	--speed: #f97316;
-	--speed-soft: rgba(249, 115, 22, 0.14);
-	--speed-wash: rgba(249, 115, 22, 0.14);
-	/* the recording clip: the brand's green, on the main object of the timeline. A solid
-	   candy card with dark ink on it (mint cannot carry white), in both themes. */
+	--annotation: #2bb3a3;
+	--annotation-soft: rgba(43, 179, 163, 0.14);
+	--annotation-wash: rgba(43, 179, 163, 0.14);
+	--speed: #e0709f;
+	--speed-soft: rgba(224, 112, 159, 0.14);
+	--speed-wash: rgba(224, 112, 159, 0.14);
+	/* the recording clip: the brand's marigold, on the main object of the timeline. A solid
+	   candy card with dark ink on it (marigold cannot carry white), in both themes. */
 	--clip: var(--accent);
 	/* zoom pills: blue, so the most common effect never reads as the clip under it.
 	   Light enough to carry the pills' dark ink. */
@@ -102,7 +102,7 @@
 	--success: #10b981;
 	--success-soft: rgba(16, 185, 129, 0.10);
 
-	/* the update button: blue, apart from the mint accent, which already means "export" in the
+	/* the update button: blue, apart from the marigold accent, which already means "export" in the
 	   same bar */
 	--update: #2563eb;
 	--update-soft: rgba(37, 99, 235, 0.10);
@@ -178,7 +178,7 @@
 	--elev-card-soft: 0 1px 2px rgba(15, 23, 42, 0.03);
 	--elev-pop: 0 8px 24px -8px rgba(15, 23, 42, 0.10), 0 2px 4px rgba(15, 23, 42, 0.04);
 
-	--focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.18);
+	--focus-ring: 0 0 0 3px rgba(245, 168, 59, 0.18);
 
 	--motion-fast: 120ms;
 	--motion-base: 180ms;
@@ -191,40 +191,41 @@
 }
 
 :root[data-theme="dark"] {
-	--bg: #0a0d12;
-	--bg-grad: radial-gradient(ellipse at 50% 0%, #13171f 0%, #0a0d12 60%);
-	--surface: #14181f;
-	--surface-1: #191d26;
-	--surface-2: #1c2029;
-	--surface-3: #252a35;
-	--surface-hi: #2b313b;
-	--surface-warm: #1c2029;
+	--bg: #121419;
+	--bg-grad: #121419;
+	--surface: #1b1e25;
+	--surface-1: #20232b;
+	--surface-2: #262a33;
+	--surface-3: #31353f;
+	--surface-hi: #3a3f4a;
+	--surface-warm: #262a33;
 
 	--fg-emphasis: #ffffff;
-	--border: #252a35;
-	--border-soft: #1c2029;
-	--border-hi: #3a4150;
-	--border-dark: #0a0d12;
-	--shell-rule: #252a35;
-	--shell-rule-soft: #1c2029;
+	--border: #2e323c;
+	--border-soft: #252932;
+	--border-hi: #454a56;
+	--border-dark: #121419;
+	--shell-rule: #2e323c;
+	--shell-rule-soft: #252932;
 
-	--fg: #e6e9ef;
-	--fg-2: #f3f5f8;
-	--muted: #8b95a3;
-	--meta: #7a8491;
-	--dim: #1c2029;
+	--fg: #e8e9ec;
+	--fg-2: #f4f5f6;
+	--muted: #979ca7;
+	--meta: #868b97;
+	--dim: #2b2f38;
 
-	--brand: #10b981;
-	--brand-lo: #34d399;
-	--brand-glow: rgba(16, 185, 129, 0.40);
-	--brand-soft: rgba(16, 185, 129, 0.14);
-	--accent: #10b981;
-	--accent-on: #0a0d12;
-	--accent-soft: rgba(16, 185, 129, 0.14);
-	--accent-wash: rgba(16, 185, 129, 0.06);
-	--accent-border: rgba(16, 185, 129, 0.26);
-	--accent-ring: rgba(16, 185, 129, 0.32);
-	--accent-stripe: rgba(16, 185, 129, 0.34);
+	--brand: #f5a83b;
+	--brand-lo: #ffbe63;
+	--brand-glow: rgba(245, 168, 59, 0.40);
+	--brand-soft: rgba(245, 168, 59, 0.14);
+	--accent: #f5a83b;
+	--accent-on: #1f1503;
+	--accent-text: #f5a83b;
+	--accent-soft: rgba(245, 168, 59, 0.14);
+	--accent-wash: rgba(245, 168, 59, 0.06);
+	--accent-border: rgba(245, 168, 59, 0.26);
+	--accent-ring: rgba(245, 168, 59, 0.32);
+	--accent-stripe: rgba(245, 168, 59, 0.34);
 
 	--danger: #f87171;
 	--danger-lo: #ef4444;
@@ -235,12 +236,12 @@
 	--warn: #fbbf24;
 	--warn-soft: rgba(251, 191, 36, 0.14);
 
-	--annotation: #fbbf24;
-	--annotation-soft: rgba(251, 191, 36, 0.16);
-	--annotation-wash: rgba(251, 191, 36, 0.16);
-	--speed: #fb923c;
-	--speed-soft: rgba(251, 146, 60, 0.16);
-	--speed-wash: rgba(251, 146, 60, 0.16);
+	--annotation: #4cc9ba;
+	--annotation-soft: rgba(76, 201, 186, 0.16);
+	--annotation-wash: rgba(76, 201, 186, 0.16);
+	--speed: #ee8db3;
+	--speed-soft: rgba(238, 141, 179, 0.16);
+	--speed-wash: rgba(238, 141, 179, 0.16);
 	--candy-glow: 35%;
 
 	--success: #10b981;
@@ -272,5 +273,5 @@
 	--elev-card: 0 1px 2px rgba(0, 0, 0, 0.40), 0 4px 12px -4px rgba(0, 0, 0, 0.50);
 	--elev-card-soft: 0 1px 2px rgba(0, 0, 0, 0.30);
 	--elev-pop: 0 8px 24px -8px rgba(0, 0, 0, 0.60);
-	--focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.30);
+	--focus-ring: 0 0 0 3px rgba(245, 168, 59, 0.30);
 }

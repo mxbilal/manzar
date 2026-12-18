@@ -102,28 +102,22 @@ describe("floating camera preview lifecycle", () => {
 	it("allows only the preview to resize to a supported width without replacing its window", () => {
 		const { preview, sender, overlaySender, resize, create, overlay } = setup();
 		preview.configure(sender, true, true);
-		preview.resize(sender, 320);
+		preview.resize(sender, 288);
 		preview.resize(overlaySender, Number.NaN);
 		preview.resize(overlaySender, 10000);
 		expect(resize).not.toHaveBeenCalled();
-		preview.resize(overlaySender, 320);
-		expect(resize).toHaveBeenCalledWith(overlay, 320, 16 / 9);
+		preview.resize(overlaySender, 288);
+		expect(resize).toHaveBeenCalledWith(overlay, 288);
 		expect(create).toHaveBeenCalledOnce();
 		expect(overlay.destroy).not.toHaveBeenCalled();
 	});
 
-	it("sizes the same window to the delivered frame and preserves that ratio on resize", () => {
-		const { preview, sender, overlaySender, resize, overlay } = setup();
+	it("hands out its window only to the circle itself", () => {
+		const { preview, sender, overlaySender, overlay } = setup();
+		expect(preview.ownWindow(overlaySender)).toBeNull();
 		preview.configure(sender, true, true);
-		preview.frame(sender, jpeg, 9 / 16);
-		expect(resize).toHaveBeenLastCalledWith(overlay, 224, 9 / 16);
-		preview.resize(overlaySender, 320);
-		expect(resize).toHaveBeenLastCalledWith(overlay, 320, 9 / 16);
-		const calls = resize.mock.calls.length;
-		for (const ratio of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, 100, "16:9"]) {
-			preview.frame(sender, jpeg, ratio);
-		}
-		expect(resize).toHaveBeenCalledTimes(calls);
+		expect(preview.ownWindow(sender)).toBeNull();
+		expect(preview.ownWindow(overlaySender)).toBe(overlay);
 	});
 
 	it("recreates an unexpectedly closed preview and waits for the replacement to be ready", () => {
@@ -150,7 +144,7 @@ describe("floating camera preview lifecycle", () => {
 		const { preview, sender, overlay, overlaySender, owner, create, resize } = setup();
 		preview.configure(sender, true, true);
 		overlay.emit("ready-to-show");
-		preview.resize(overlaySender, 320);
+		preview.resize(overlaySender, 288);
 		const event = { preventDefault: vi.fn() };
 		overlay.emit("close", event);
 		expect(event.preventDefault).toHaveBeenCalledOnce();
@@ -159,7 +153,7 @@ describe("floating camera preview lifecycle", () => {
 		preview.configure(sender, true, true);
 		expect(preview.ensure(sender)).toBe(overlay);
 		expect(create).toHaveBeenCalledOnce();
-		expect(resize).toHaveBeenLastCalledWith(overlay, 320, 16 / 9);
+		expect(resize).toHaveBeenLastCalledWith(overlay, 288);
 		expect(overlay.showInactive).toHaveBeenCalledTimes(2);
 		expect(overlay.destroy).not.toHaveBeenCalled();
 		// Shutdown uses destroy(), which bypasses the cancellable close event.
@@ -409,7 +403,7 @@ describe("floating camera preview parking (Wayland)", () => {
 		preview.resize(overlaySender, CAMERA_PREVIEW_SIZES[0]);
 		expect(resize).not.toHaveBeenCalled();
 		preview.setCaptureAllowed(true);
-		expect(resize).toHaveBeenCalledWith(overlay, CAMERA_PREVIEW_SIZES[0], expect.any(Number));
+		expect(resize).toHaveBeenCalledWith(overlay, CAMERA_PREVIEW_SIZES[0]);
 	});
 
 	it("parks, rather than unmaps, the preview when the recording bar is hidden", () => {
@@ -479,7 +473,7 @@ describe("floating camera preview parking (Wayland)", () => {
 			send: vi.fn(),
 		}) as unknown as WebContents;
 		preview.configure(nextSender, true, true);
-		expect(resize).toHaveBeenCalledWith(overlay, CAMERA_PREVIEW_SIZES[0], expect.any(Number));
+		expect(resize).toHaveBeenCalledWith(overlay, CAMERA_PREVIEW_SIZES[0]);
 	});
 
 	it("hides a preview that was never shown: there is no position to keep", () => {

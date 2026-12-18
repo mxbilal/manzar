@@ -303,7 +303,7 @@ export interface AiEditionProjectRecordingsResult {
 	error?: string;
 }
 
-/** A take in OpenScreen's recordings folders. */
+/** A take in Manzar's recordings folders. */
 export interface AiEditionRecording {
 	/** Names the take in a delete. */
 	id: string;

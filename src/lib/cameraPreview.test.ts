@@ -1,44 +1,58 @@
 import { describe, expect, it } from "vitest";
-import { cameraPreviewBounds, resizedCameraPreviewBounds } from "./cameraPreview";
+import {
+	CAMERA_PREVIEW_PADDING,
+	CAMERA_PREVIEW_SIZES,
+	cameraPreviewAnchor,
+	cameraPreviewBounds,
+	resizedCameraPreviewBounds,
+	settledCameraPreviewBounds,
+} from "./cameraPreview";
 
 const workArea = { x: 0, y: 25, width: 1512, height: 900 };
-const bar = { x: 300, y: 840, width: 900, height: 64 };
 
-describe("camera preview placement", () => {
-	it("starts just above the recording bar's right end", () => {
-		const preview = cameraPreviewBounds(workArea, bar);
-		expect(preview.x + preview.width).toBe(bar.x + bar.width);
-		expect(preview.y + preview.height).toBe(bar.y - 8);
+describe("camera circle placement", () => {
+	it("opens in the bottom-right corner", () => {
+		const circle = cameraPreviewBounds(workArea);
+		expect(circle.x + circle.width).toBe(1512);
+		expect(circle.y + circle.height).toBe(925);
+		expect(cameraPreviewAnchor(circle, workArea)).toBe("bottom-right");
 	});
 
-	it("keeps the bottom centre fixed when resized near the bar", () => {
-		const before = cameraPreviewBounds(workArea, bar);
-		const after = resizedCameraPreviewBounds(before, workArea, 320);
-		expect(after.width).toBe(336);
-		expect(after.height).toBe(196);
-		expect(after.y + after.height).toBe(before.y + before.height);
-		expect(after.x + after.width / 2).toBe(before.x + before.width / 2);
-	});
-
-	it("preserves the full portrait, landscape and square frame at every preview size", () => {
-		for (const ratio of [9 / 16, 16 / 9, 1]) {
-			for (const width of [160, 224, 320]) {
-				const bounds = resizedCameraPreviewBounds(bar, workArea, width, ratio);
-				expect((bounds.width - 16) / (bounds.height - 16)).toBeCloseTo(ratio, 2);
-			}
+	it("is always square, at every size", () => {
+		for (const size of CAMERA_PREVIEW_SIZES) {
+			const circle = resizedCameraPreviewBounds(cameraPreviewBounds(workArea), workArea, size);
+			expect(circle.width).toBe(size + CAMERA_PREVIEW_PADDING);
+			expect(circle.height).toBe(circle.width);
 		}
 	});
 
-	it("keeps a preview on-screen on negative-origin displays and near the screen edge", () => {
+	it("stays docked to its corner when resized", () => {
+		const right = resizedCameraPreviewBounds(cameraPreviewBounds(workArea), workArea, 288);
+		expect(right.x + right.width).toBe(1512);
+		expect(right.y + right.height).toBe(925);
+		const topLeft = { x: 0, y: 25, width: 240, height: 240 };
+		expect(resizedCameraPreviewBounds(topLeft, workArea, 144)).toMatchObject({ x: 0, y: 25 });
+	});
+
+	it("snaps to an edge it is dropped near, and stays put in the open", () => {
+		const size = { width: 240, height: 240 };
+		expect(settledCameraPreviewBounds({ x: 30, y: 60, ...size }, workArea)).toMatchObject({
+			x: 0,
+			y: 25,
+		});
+		expect(settledCameraPreviewBounds({ x: 600, y: 300, ...size }, workArea)).toMatchObject({
+			x: 600,
+			y: 300,
+		});
+	});
+
+	it("comes back on screen on a display with a negative origin", () => {
 		const display = { x: -1280, y: -100, width: 1280, height: 720 };
-		const preview = resizedCameraPreviewBounds(
-			{ x: -1280, y: -100, width: 176, height: 176 },
+		const circle = settledCameraPreviewBounds(
+			{ x: -1500, y: 900, width: 240, height: 240 },
 			display,
-			320,
 		);
-		expect(preview.x).toBeGreaterThanOrEqual(display.x);
-		expect(preview.y).toBeGreaterThanOrEqual(display.y);
-		expect(preview.x + preview.width).toBeLessThanOrEqual(0);
-		expect(preview.y + preview.height).toBeLessThanOrEqual(620);
+		expect(circle).toMatchObject({ x: -1280, y: 380 });
+		expect(cameraPreviewAnchor(circle, display)).toBe("bottom-left");
 	});
 });

@@ -14,7 +14,7 @@ function fixture(language = "en"): AxcutTranscript {
 				kind: "speech",
 				startSec: 1,
 				endSec: 4,
-				text: "I use OpenScreen",
+				text: "I use Manzar",
 				wordIds: ["word_1", "word_2", "word_3"],
 			},
 			{
@@ -28,7 +28,7 @@ function fixture(language = "en"): AxcutTranscript {
 		],
 		// Deliberately shuffled: segment.wordIds, not this array, defines segment order.
 		words: [
-			{ id: "word_3", segmentId: "segment_1", startSec: 3, endSec: 4, text: "OpenScreen" },
+			{ id: "word_3", segmentId: "segment_1", startSec: 3, endSec: 4, text: "Manzar" },
 			{ id: "word_1", segmentId: "segment_1", startSec: 1, endSec: 2, text: "I" },
 			{ id: "word_5", segmentId: "segment_2", startSec: 5.5, endSec: 6, text: "segment" },
 			{ id: "word_2", segmentId: "segment_1", startSec: 2, endSec: 3, text: "use" },
@@ -104,7 +104,7 @@ describe("setWordText", () => {
 		});
 		expect(result.segments[0]).toEqual({
 			...transcript.segments[0],
-			text: "I prefer OpenScreen",
+			text: "I prefer Manzar",
 		});
 		for (const originalWord of transcript.words) {
 			if (originalWord.id !== "word_2") {
@@ -135,19 +135,19 @@ describe("setWordText", () => {
 
 	it("joins English words with one space", () => {
 		const result = setWordText(
-			transcriptForTokens("en", ["I", "use", "OpenScreen"]),
+			transcriptForTokens("en", ["I", "use", "Manzar"]),
 			"word_2",
 			"prefer",
 		);
 
-		expect(result.segments[0].text).toBe("I prefer OpenScreen");
+		expect(result.segments[0].text).toBe("I prefer Manzar");
 	});
 
 	it("preserves the passed word text exactly while trimming its segment contribution", () => {
 		const result = setWordText(fixture(), "word_2", "  prefer  ");
 
 		expect(result.words.find((word) => word.id === "word_2")?.text).toBe("  prefer  ");
-		expect(result.segments[0].text).toBe("I prefer OpenScreen");
+		expect(result.segments[0].text).toBe("I prefer Manzar");
 	});
 
 	it.each([
@@ -236,9 +236,9 @@ describe("setWordText", () => {
 	});
 
 	it.each([
-		{ tokens: ["I", "use", "OpenScreen"], targetId: "word_2", expected: "I OpenScreen" },
-		{ tokens: ["I", "use", "OpenScreen"], targetId: "word_1", expected: "use OpenScreen" },
-		{ tokens: ["I", "use", "OpenScreen"], targetId: "word_3", expected: "I use" },
+		{ tokens: ["I", "use", "Manzar"], targetId: "word_2", expected: "I Manzar" },
+		{ tokens: ["I", "use", "Manzar"], targetId: "word_1", expected: "use Manzar" },
+		{ tokens: ["I", "use", "Manzar"], targetId: "word_3", expected: "I use" },
 	])("keeps the emptied word but creates no duplicate or edge whitespace", ({
 		tokens,
 		targetId,
@@ -305,25 +305,25 @@ describe("setWordText provenance", () => {
 		);
 		expect(word).toMatchObject({
 			text: "OpenScreenApp",
-			originalText: "OpenScreen",
+			originalText: "Manzar",
 			source: "user",
 		});
 	});
 
 	it("keeps the FIRST original across later edits, so revert reaches the transcriber's text", () => {
 		const once = setWordText(fixture(), "word_3", "OpenScreenApp");
-		const twice = setWordText(once, "word_3", "OpenScreen Studio");
+		const twice = setWordText(once, "word_3", "Manzar Studio");
 		expect(twice.words.find((w) => w.id === "word_3")).toMatchObject({
-			text: "OpenScreen Studio",
-			originalText: "OpenScreen",
+			text: "Manzar Studio",
+			originalText: "Manzar",
 		});
 	});
 
 	it("clears the markers when the original is typed back — that round trip IS the revert", () => {
 		const edited = setWordText(fixture(), "word_3", "OpenScreenApp");
-		const reverted = setWordText(edited, "word_3", "OpenScreen");
+		const reverted = setWordText(edited, "word_3", "Manzar");
 		const word = reverted.words.find((w) => w.id === "word_3");
-		expect(word?.text).toBe("OpenScreen");
+		expect(word?.text).toBe("Manzar");
 		expect(word).not.toHaveProperty("originalText");
 		expect(word).not.toHaveProperty("source");
 	});
@@ -424,14 +424,14 @@ describe("carryOverWordEdits", () => {
 		const next = retranscribed([
 			["w1", "I", 1, 2],
 			["w2", "use", 2, 3],
-			["w3", "OpenScreen", 3.1, 3.9],
+			["w3", "Manzar", 3.1, 3.9],
 		]);
 		const result = carryOverWordEdits(corrected(), next);
 		expect(result.carried).toBe(1);
 		expect(result.dropped).toBe(0);
 		expect(result.transcript.words.find((w) => w.id === "w3")).toMatchObject({
 			text: "OpenScreenApp",
-			originalText: "OpenScreen",
+			originalText: "Manzar",
 			source: "user",
 		});
 		// The segment text is rebuilt too, so the captions follow.
@@ -446,7 +446,7 @@ describe("carryOverWordEdits", () => {
 	});
 
 	it("drops the correction when the same word lands somewhere else entirely", () => {
-		const next = retranscribed([["w3", "OpenScreen", 40, 41]]);
+		const next = retranscribed([["w3", "Manzar", 40, 41]]);
 		expect(carryOverWordEdits(corrected(), next)).toMatchObject({ carried: 0, dropped: 1 });
 	});
 

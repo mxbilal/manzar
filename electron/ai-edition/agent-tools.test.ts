@@ -4480,7 +4480,7 @@ describe("an effect's image", () => {
 		const { effectId } = JSON.parse(added.resultJson);
 		const definition = added.document?.shaderEffects?.[0];
 		expect(definition?.image).toEqual(stored("x").image);
-		// The scene the compositor gets names the copy OpenScreen keeps, never the user's file.
+		// The scene the compositor gets names the copy Manzar keeps, never the user's file.
 		expect(JSON.stringify(added.document)).not.toContain("/home/me/logo.png");
 
 		const read = executeAgentTool(

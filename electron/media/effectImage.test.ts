@@ -90,7 +90,7 @@ describe("storeEffectImage", () => {
 			writeFileSync(source, image(JPEG, "a different picture"));
 			return { width: 400, height: 100 };
 		});
-		// Measured on OpenScreen's copy, not on the user's file, and that copy holds the bytes read.
+		// Measured on Manzar's copy, not on the user's file, and that copy holds the bytes read.
 		expect(path.dirname(measuredFiles[0])).toBe(path.join(recordings, EFFECT_IMAGES_DIR));
 		expect(readFileSync(stored.path)).toEqual(image(PNG));
 	});
@@ -105,7 +105,7 @@ describe("storeEffectImage", () => {
 			);
 		expect(await refusal("logo.png")).toContain("must be absolute");
 		expect(await refusal(file(dir, "logo.webp"))).toContain("is not a PNG or a JPEG");
-		expect(await refusal(path.join(dir, "absent.png"))).toContain("not a file OpenScreen can read");
+		expect(await refusal(path.join(dir, "absent.png"))).toContain("not a file Manzar can read");
 		// A text file renamed .png: its bytes say what it is, not its name.
 		expect(await refusal(file(dir, "notes.png", "these are not pixels"))).toContain(
 			"is not a PNG or a JPEG",

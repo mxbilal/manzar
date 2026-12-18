@@ -384,11 +384,11 @@ describe("the MCP tool surface", () => {
 		expect(instructions).toContain(
 			"Without a projectId they act on the project open in the editor",
 		);
-		expect(instructions).toContain("startRecording hands over to OpenScreen's recording bar");
+		expect(instructions).toContain("startRecording hands over to Manzar's recording bar");
 		expect(instructions).toContain(
 			"startRecording, exportVideo, exportAudio, exportCaptions and createProject are refused too",
 		);
-		expect(instructions).toContain("all of them are lost when OpenScreen quits.");
+		expect(instructions).toContain("all of them are lost when Manzar quits.");
 		expect(instructions).toContain("turn on 'MCP edits' under MCP server in AI settings");
 		expect(instructions).not.toContain("Agent edits");
 		const { tools } = await mcp.listTools();
@@ -412,8 +412,8 @@ describe("the instructions, composed per transport", () => {
 		}
 		// stdio reaches the editor only through the app.
 		expect(stdio).not.toContain("Without a projectId they act");
-		expect(stdio).toContain("While the OpenScreen app runs, this server hands each call to it");
-		expect(stdio).toContain("in OpenScreen's memory while the app runs");
+		expect(stdio).toContain("While the Manzar app runs, this server hands each call to it");
+		expect(stdio).toContain("in Manzar's memory while the app runs");
 	});
 });
 
@@ -585,7 +585,7 @@ describe("checkpoints", () => {
 			arguments: { checkpointId: "cp_nope" },
 		});
 		expect(result.isError).toBe(true);
-		expect(resultText(result)).toContain("lost when OpenScreen quits");
+		expect(resultText(result)).toContain("lost when Manzar quits");
 		expect(editor.applied).toHaveLength(0);
 	});
 
@@ -758,7 +758,7 @@ describe("the project's name and media", () => {
 	it("names the image extensions when it refuses one, and reports a still it could not make", async () => {
 		const editor = new FakeEditor();
 		const makeStill = vi.fn(async () => {
-			throw new Error("OpenScreen found no ffmpeg to turn the image into a clip with.");
+			throw new Error("Manzar found no ffmpeg to turn the image into a clip with.");
 		});
 		const mcp = await connect(editor, { media: { makeStill } });
 		const gif = await mcp.callTool({
@@ -1118,8 +1118,8 @@ describe("a project open in another process's editor", () => {
 		theApp().markOpenInEditor("proj_2");
 		const result = await mcp.callTool({ name: "addTrim", arguments: addTrimArgs });
 		expect(result.isError).toBe(true);
-		expect(resultText(result)).toContain("open in the OpenScreen editor");
-		expect(resultText(result)).toContain("close the project in OpenScreen");
+		expect(resultText(result)).toContain("open in the Manzar editor");
+		expect(resultText(result)).toContain("close the project in Manzar");
 		expect((await projects.getProject("proj_2")).timeline.trimRanges).toHaveLength(0);
 	});
 

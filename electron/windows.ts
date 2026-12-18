@@ -1,7 +1,13 @@
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { app, BrowserWindow, ipcMain, Menu, screen } from "electron";
-import { cameraPreviewBounds, resizedCameraPreviewBounds } from "../src/lib/cameraPreview";
+import {
+	cameraPreviewAnchor,
+	cameraPreviewBounds,
+	resizedCameraPreviewBounds,
+	settledCameraPreviewBounds,
+} from "../src/lib/cameraPreview";
+import type { WebcamAnchor } from "../src/lib/projectDefaults";
 import { trackWaylandCountdownRenderer } from "./countdownOverlay";
 import {
 	fitEditorRect,
@@ -738,7 +744,7 @@ export function createEditorWindow(query: Record<string, string> = {}): BrowserW
 		resizable: true,
 		alwaysOnTop: false,
 		skipTaskbar: false,
-		title: "OpenScreen",
+		title: "Manzar",
 		backgroundColor: "#09090b",
 		show: false, // show after the initial paint or page load
 		webPreferences: {
@@ -967,7 +973,7 @@ export function createPermissionsWindow(): BrowserWindow {
 		minimizable: false,
 		maximizable: false,
 		fullscreenable: false,
-		title: "OpenScreen",
+		title: "Manzar",
 		backgroundColor: "#0b0c0f",
 		show: false,
 		webPreferences: {
@@ -1011,12 +1017,12 @@ export function createCameraPreviewWindow(): BrowserWindow {
 		const workArea = bar
 			? screen.getDisplayMatching(bar).workArea
 			: screen.getPrimaryDisplay().workArea;
-		return cameraPreviewBounds(workArea, bar);
+		return cameraPreviewBounds(workArea);
 	};
 	const win = new BrowserWindow({
 		...overlayWindowOptions(),
 		...initialBounds(),
-		title: "OpenScreen - Camera Preview",
+		title: "Manzar - Camera Preview",
 		hasShadow: false,
 		frame: false,
 		transparent: true,
@@ -1040,6 +1046,7 @@ export function createCameraPreviewWindow(): BrowserWindow {
 	keepAlwaysOnTop(win);
 	followAcrossSpaces(win);
 	cameraPreviewWindow = win;
+	rememberCameraPreviewAnchor(win);
 	win.on("closed", () => {
 		if (cameraPreviewWindow === win) cameraPreviewWindow = null;
 	});
@@ -1053,21 +1060,56 @@ export function createCameraPreviewWindow(): BrowserWindow {
 	return win;
 }
 
-export function resizeCameraPreviewWindow(
-	win: BrowserWindow,
-	width: number,
-	aspectRatio: number,
-): void {
+export function resizeCameraPreviewWindow(win: BrowserWindow, diameter: number): void {
 	const bounds = win.getBounds();
 	setUnresizableWindowBounds(
 		win,
-		resizedCameraPreviewBounds(
-			bounds,
-			screen.getDisplayMatching(bounds).workArea,
-			width,
-			aspectRatio,
-		),
+		resizedCameraPreviewBounds(bounds, screen.getDisplayMatching(bounds).workArea, diameter),
 	);
+}
+
+// The corner the circle was last left in. It outlives the window: the recording bar, and the
+// circle with it, is gone by the time the editor builds the project.
+let cameraPreviewCorner: WebcamAnchor = "bottom-right";
+
+export function getCameraPreviewAnchor(): WebcamAnchor {
+	return cameraPreviewCorner;
+}
+
+function rememberCameraPreviewAnchor(win: BrowserWindow): void {
+	const bounds = win.getBounds();
+	cameraPreviewCorner = cameraPreviewAnchor(bounds, screen.getDisplayMatching(bounds).workArea);
+}
+
+// The pointer's place inside the circle when the drag began. Moves are read from the cursor
+// itself, so nothing accumulates and displays with different scaling stay right.
+let cameraPreviewGrab: { x: number; y: number; side: number } | null = null;
+
+export function dragCameraPreviewWindow(win: BrowserWindow, phase: unknown): void {
+	const bounds = win.getBounds();
+	if (phase === "start") {
+		const cursor = screen.getCursorScreenPoint();
+		cameraPreviewGrab = { x: cursor.x - bounds.x, y: cursor.y - bounds.y, side: bounds.width };
+		return;
+	}
+	if (!cameraPreviewGrab) return;
+	if (phase === "move") {
+		const cursor = screen.getCursorScreenPoint();
+		const { x, y, side } = cameraPreviewGrab;
+		setUnresizableWindowBounds(win, {
+			x: cursor.x - x,
+			y: cursor.y - y,
+			width: side,
+			height: side,
+		});
+	} else if (phase === "end") {
+		cameraPreviewGrab = null;
+		setUnresizableWindowBounds(
+			win,
+			settledCameraPreviewBounds(bounds, screen.getDisplayMatching(bounds).workArea),
+		);
+		rememberCameraPreviewAnchor(win);
+	}
 }
 
 /**
@@ -1095,7 +1137,7 @@ export function createNotesWindow(): BrowserWindow {
 		minWidth: min.width,
 		minHeight: min.height,
 		...(wayland ? {} : { maxWidth: max.width, maxHeight: max.height }),
-		title: "OpenScreen - Notes",
+		title: "Manzar - Notes",
 		backgroundColor: "#09090b",
 		resizable: true,
 		alwaysOnTop: true,

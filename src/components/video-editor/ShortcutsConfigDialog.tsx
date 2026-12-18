@@ -143,7 +143,7 @@ export function ShortcutsConfigDialog() {
 			<DialogContent className="bg-[var(--surface-1)] border-[var(--border)] text-[var(--fg)] max-w-[420px] max-h-[85vh] flex flex-col">
 				<DialogHeader className="shrink-0">
 					<DialogTitle className="flex items-center gap-2 text-sm">
-						<Keyboard className="w-4 h-4 text-[var(--brand)]" />
+						<Keyboard className="w-4 h-4 text-[var(--accent-text)]" />
 						{t("title")}
 					</DialogTitle>
 				</DialogHeader>
@@ -171,10 +171,10 @@ export function ShortcutsConfigDialog() {
 												className={[
 													"px-2 py-1.5 rounded-[8px] text-xs font-mono border transition-all min-w-[90px] text-center select-none",
 													isCapturing
-														? "bg-[var(--brand-soft)] border-[var(--brand)] text-[var(--brand)] animate-pulse"
+														? "bg-[var(--brand-soft)] border-[var(--brand)] text-[var(--accent-text)] animate-pulse"
 														: hasConflict
 															? "bg-[var(--warn-soft)] border-[var(--warn)] text-[var(--warn)]"
-															: "bg-[var(--surface-2)] border-[var(--border)] text-[var(--fg-2)] hover:border-[var(--brand)] hover:text-[var(--brand)] cursor-pointer",
+															: "bg-[var(--surface-2)] border-[var(--border)] text-[var(--fg-2)] hover:border-[var(--brand)] hover:text-[var(--accent-text)] cursor-pointer",
 												].join(" ")}
 											>
 												{isCapturing ? t("pressKey") : formatBinding(draft[action], isMac)}

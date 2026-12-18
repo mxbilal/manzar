@@ -31,7 +31,7 @@ public:
                     }
                 }
                 lock.lock();
-                cv_.wait_for(lock, std::chrono::milliseconds(200), [this] { return stopped_; });
+                cv_.wait_for(lock, std::chrono::milliseconds(66), [this] { return stopped_; });
             }
             lock.unlock();
             std::error_code ignored;

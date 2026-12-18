@@ -346,7 +346,7 @@ describe("LayoutPane picture-in-picture camera", () => {
 			"button",
 		);
 		const roundness = () => screen.getByRole("slider", { name: "Roundness" });
-		expect(roundness()).toHaveValue("70");
+		expect(roundness()).toHaveValue("100");
 		fireEvent.click(shapes[1]);
 		expect(stored()).toMatchObject({ webcamMaskShape: "rectangle", webcamRoundness: 0.4 });
 		fireEvent.change(roundness(), { target: { value: "55" } });

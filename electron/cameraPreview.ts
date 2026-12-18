@@ -1,9 +1,5 @@
 import type { BrowserWindow, WebContents } from "electron";
-import {
-	CAMERA_PREVIEW_DEFAULT_ASPECT_RATIO,
-	CAMERA_PREVIEW_DEFAULT_SIZE,
-	CAMERA_PREVIEW_SIZES,
-} from "../src/lib/cameraPreview";
+import { CAMERA_PREVIEW_DEFAULT_SIZE, CAMERA_PREVIEW_SIZES } from "../src/lib/cameraPreview";
 
 /** One stable window per HUD: hiding it must not change the native capture exclusion id. */
 export class CameraPreviewController {
@@ -15,7 +11,6 @@ export class CameraPreviewController {
 	private ownerShown = true;
 	private captureGeneration = 0;
 	private width: number = CAMERA_PREVIEW_DEFAULT_SIZE;
-	private aspectRatio = CAMERA_PREVIEW_DEFAULT_ASPECT_RATIO;
 	private ready = false;
 	private onOwnerDestroyed: (() => void) | null = null;
 	private parked = false;
@@ -30,11 +25,7 @@ export class CameraPreviewController {
 	 */
 	constructor(
 		private readonly createWindow: () => BrowserWindow,
-		private readonly resizeWindow: (
-			window: BrowserWindow,
-			width: number,
-			aspectRatio: number,
-		) => void,
+		private readonly resizeWindow: (window: BrowserWindow, width: number) => void,
 		private readonly parkWindow?: (window: BrowserWindow) => void,
 		private readonly windowOf: (owner: WebContents) => BrowserWindow | null = () => null,
 	) {}
@@ -55,7 +46,7 @@ export class CameraPreviewController {
 	private reveal(window: BrowserWindow): void {
 		if (this.parked) {
 			this.parked = false;
-			this.resizeWindow(window, this.width, this.aspectRatio);
+			this.resizeWindow(window, this.width);
 		}
 		window.showInactive();
 	}
@@ -110,7 +101,7 @@ export class CameraPreviewController {
 			this.window.once("ready-to-show", () => {
 				if (this.window !== previewWindow) return;
 				this.ready = true;
-				this.resizeWindow(previewWindow, this.width, this.aspectRatio);
+				this.resizeWindow(previewWindow, this.width);
 				if (this.shouldShow()) this.reveal(previewWindow);
 			});
 		}
@@ -174,31 +165,23 @@ export class CameraPreviewController {
 			return;
 		this.width = width;
 		// A parked preview takes its new width when it comes back (reveal).
-		if (!this.parked) this.resizeWindow(this.window, this.width, this.aspectRatio);
+		if (!this.parked) this.resizeWindow(this.window, this.width);
 	}
 
-	frame(sender: WebContents, jpeg: unknown, aspectRatio?: unknown): void {
+	/** The preview window, when it is the one asking: only the circle may move itself. */
+	ownWindow(sender: WebContents): BrowserWindow | null {
+		return this.window && sender === this.window.webContents ? this.window : null;
+	}
+
+	frame(sender: WebContents, jpeg: unknown): void {
 		if (sender !== this.owner || !this.visible || !this.captureAllowed || !this.window) return;
-		// A 320px JPEG is usually under 20KB. Never relay arbitrary URLs or unbounded IPC data.
+		// A 400px JPEG is usually under 50KB. Never relay arbitrary URLs or unbounded IPC data.
 		if (
 			typeof jpeg !== "string" ||
 			jpeg.length > 128_000 ||
 			!jpeg.startsWith("data:image/jpeg;base64,")
 		)
 			return;
-		if (aspectRatio !== undefined) {
-			if (
-				typeof aspectRatio !== "number" ||
-				!Number.isFinite(aspectRatio) ||
-				aspectRatio < 1 / 8 ||
-				aspectRatio > 8
-			)
-				return;
-			if (this.aspectRatio !== aspectRatio) {
-				this.aspectRatio = aspectRatio;
-				this.resizeWindow(this.window, this.width, aspectRatio);
-			}
-		}
 		this.window.webContents.send("camera-preview:frame", jpeg);
 	}
 
@@ -237,6 +220,5 @@ export class CameraPreviewController {
 		this.window = null;
 		previewWindow?.destroy();
 		this.width = CAMERA_PREVIEW_DEFAULT_SIZE;
-		this.aspectRatio = CAMERA_PREVIEW_DEFAULT_ASPECT_RATIO;
 	}
 }

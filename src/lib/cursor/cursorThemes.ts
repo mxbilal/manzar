@@ -134,7 +134,7 @@ export function readCursorAsArrow(
 }
 
 /**
- * Bundled cursor themes. These six packs are original OpenScreen artwork. Their raster
+ * Bundled cursor themes. These six packs are original Manzar artwork. Their raster
  * masters live in design/cursors/ and are prepared by scripts/generate-original-cursor-themes.mjs,
  * except Pixel Candy's pixel art, drawn as a grid in scripts/generate-pixel-candy-voxels.mjs, and
  * Glass Lens, whose picker PNGs scripts/generate-glass-lens-cursor.mjs draws from its 3D model.

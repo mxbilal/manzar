@@ -1,4 +1,4 @@
-// Pure argv parser for the OpenScreen CLI. No Electron imports so it can be
+// Pure argv parser for the Manzar CLI. No Electron imports so it can be
 // unit-tested under plain vitest.
 
 import path from "node:path";
@@ -82,7 +82,7 @@ const SUBCOMMANDS = new Set([
 	"-h",
 ]);
 
-export const CLI_USAGE = `OpenScreen CLI
+export const CLI_USAGE = `Manzar CLI
 
 Usage:
   openscreen export <project.openscreen> [options]   Render a project to MP4/GIF, or its audio to WAV/M4A
@@ -166,7 +166,7 @@ export function parseCliArgs(
 	const rawArgs = argv.slice(firstArgIndex).filter((a) => !a.startsWith("--inspect"));
 
 	// Skip *leading* Chromium/Electron switches (e.g. the AppImage's required
-	// `--no-sandbox`) so `Openscreen --no-sandbox export demo.openscreen` still
+	// `--no-sandbox`) so `Manzar --no-sandbox export demo.openscreen` still
 	// enters CLI mode. Only leading dash-tokens are skipped — everything after
 	// the subcommand belongs to the subcommand parser. `--help`/`-h` are ours.
 	let subIndex = 0;

@@ -222,7 +222,7 @@ describe("EditorEmptyState (new editor)", () => {
 	it("adds nothing when the picked image could not be made into a clip", async () => {
 		bridgeMocks.openVideoFilePicker.mockResolvedValue({
 			success: false,
-			message: "OpenScreen found no ffmpeg to turn the image into a clip with.",
+			message: "Manzar found no ffmpeg to turn the image into a clip with.",
 		});
 
 		renderWithI18n(<EditorEmptyState hasProject={false} />);

@@ -109,7 +109,7 @@ export interface AiEditionServiceOptions {
 	deleteSession: (projectId: string, sessionId: string) => boolean;
 	/** The local MCP server. Absent where no server is wired (tests, headless CLI). */
 	mcp?: McpController;
-	/** OpenScreen's recordings folders. Absent: a project's recordings are always kept. */
+	/** Manzar's recordings folders. Absent: a project's recordings are always kept. */
 	recordings?: {
 		dirs: () => string[];
 		/** Where `media-links.registry.json` lives. */

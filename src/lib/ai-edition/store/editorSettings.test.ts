@@ -293,7 +293,7 @@ describe("patchEditorSettings", () => {
 		expect(read({ webcamRoundness: 4 })).toEqual(["square", 1]);
 		// A stored rectangle keeps the rounding it drew; nothing stored is the factory square.
 		expect(read({ webcamMaskShape: "rectangle" })).toEqual(["rectangle", 0.3]);
-		expect(read({})).toEqual(["square", 0.7]);
+		expect(read({})).toEqual(["square", 1]);
 	});
 
 	it("reads a camera size outside the slider's 15–60% into it", () => {

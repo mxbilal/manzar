@@ -225,12 +225,12 @@ vi.mock("@/contexts/I18nContext", () => ({
 			languageWithName: "Language: {{language}}",
 			"systemLanguagePrompt.title": "Use your system language?",
 			"systemLanguagePrompt.description":
-				"We detected English as your system language. Do you want to switch OpenScreen to English?",
+				"We detected English as your system language. Do you want to switch Manzar to English?",
 			"systemLanguagePrompt.keepDefault": "Keep current language",
 			"systemLanguagePrompt.switch": "Switch to English",
 			"softwareEncoderFallback.title": "Switched to software encoding",
 			"softwareEncoderFallback.description":
-				"The default GPU encoder failed to start, so OpenScreen fell back to software H.264 encoding. Recording should continue as normal, but CPU usage may be higher.",
+				"The default GPU encoder failed to start, so Manzar fell back to software H.264 encoding. Recording should continue as normal, but CPU usage may be higher.",
 			"softwareEncoderFallback.dismiss": "Got it",
 			"softwareEncoderFallback.dontShowAgain": "Don't show again",
 		};

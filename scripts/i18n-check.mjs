@@ -8,7 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { objectBody, stripJson5Comments } from "./macos-floor.mjs";
+import { stripJson5Comments } from "./macos-floor.mjs";
 
 const LOCALES_DIR = path.resolve("src/i18n/locales");
 const BASE_LOCALE = "en";
@@ -79,8 +79,8 @@ for (const namespace of namespaces) {
 	}
 }
 
-// Validate that SUPPORTED_LOCALES (src/i18n/config.ts), appx.languages, and
-// electronLanguages (electron-builder.json5) all agree on the supported locales.
+// Validate that SUPPORTED_LOCALES (src/i18n/config.ts) and electronLanguages
+// (electron-builder.json5) agree on the supported locales.
 function readSupportedLocales() {
 	const configContent = fs.readFileSync(path.resolve("src/i18n/config.ts"), "utf-8");
 	const match = configContent.match(/SUPPORTED_LOCALES\s*=\s*\[([\s\S]*?)\]\s*as\s*const/);
@@ -103,21 +103,11 @@ function readBuilderLanguages() {
 		.map((s) => s.trim().replace(/^["']|["']$/g, ""))
 		.filter(Boolean);
 
-	const appxBlock = objectBody(stripped, "appx");
-	if (!appxBlock) throw new Error("Could not find appx block in electron-builder.json5");
-	const appxLanguagesMatch = appxBlock.match(/"languages"\s*:\s*\[([\s\S]*?)\]/);
-	if (!appxLanguagesMatch)
-		throw new Error("Could not find appx.languages in electron-builder.json5");
-	const appxLanguages = appxLanguagesMatch[1]
-		.split(",")
-		.map((s) => s.trim().replace(/^["']|["']$/g, ""))
-		.filter(Boolean);
-
-	return { electronLanguages, appxLanguages };
+	return electronLanguages;
 }
 
 const supportedLocales = readSupportedLocales();
-const { electronLanguages, appxLanguages } = readBuilderLanguages();
+const electronLanguages = readBuilderLanguages();
 
 // 1. Check all disk locales in src/i18n/locales match SUPPORTED_LOCALES
 const diskLocales = [BASE_LOCALE, ...compareLocales].sort();
@@ -140,22 +130,21 @@ if (extraOnDisk.length > 0) {
 }
 
 // Packaging requirements differ across distribution channels:
-// - Microsoft Store (AppX) requires BCP-47 tags (en-US, fr-FR)
 // - Chromium pak files use bare tags for ja/ko (ja.pak, ko.pak) and hyphens (zh-CN, pt-BR)
 // - macOS .lproj folders require underscore variants (zh_CN, pt_BR, zh_TW)
-// Any locale not in this table defaults to its bare tag for both channels.
+// Any locale not in this table defaults to its bare tag for both.
 const LOCALE_PACKAGING_OVERRIDES = {
-	en: { appx: "en-US", electron: ["en-US"] },
-	fr: { appx: "fr-FR", electron: ["fr"] },
-	"ja-JP": { appx: "ja-JP", electron: ["ja"] },
-	"ko-KR": { appx: "ko-KR", electron: ["ko"] },
-	"pt-BR": { appx: "pt-BR", electron: ["pt-BR", "pt_BR"] },
-	"zh-CN": { appx: "zh-CN", electron: ["zh-CN", "zh_CN"] },
-	"zh-TW": { appx: "zh-TW", electron: ["zh-TW", "zh_TW"] },
+	en: ["en-US"],
+	fr: ["fr"],
+	"ja-JP": ["ja"],
+	"ko-KR": ["ko"],
+	"pt-BR": ["pt-BR", "pt_BR"],
+	"zh-CN": ["zh-CN", "zh_CN"],
+	"zh-TW": ["zh-TW", "zh_TW"],
 };
 
 function getPackagingTags(locale) {
-	return LOCALE_PACKAGING_OVERRIDES[locale] ?? { appx: locale, electron: [locale] };
+	return LOCALE_PACKAGING_OVERRIDES[locale] ?? [locale];
 }
 
 function assertListsMatch(actual, expected, label) {
@@ -175,15 +164,11 @@ function assertListsMatch(actual, expected, label) {
 	}
 }
 
-// 2. Check appx.languages matches SUPPORTED_LOCALES
-const expectedAppxLanguages = supportedLocales.map((l) => getPackagingTags(l).appx);
-assertListsMatch(appxLanguages, expectedAppxLanguages, "appx.languages");
-
-// 3. Check electronLanguages matches SUPPORTED_LOCALES
-const expectedElectronLanguages = supportedLocales.flatMap((l) => getPackagingTags(l).electron);
+// 2. Check electronLanguages matches SUPPORTED_LOCALES
+const expectedElectronLanguages = supportedLocales.flatMap((l) => getPackagingTags(l));
 assertListsMatch(electronLanguages, expectedElectronLanguages, "electronLanguages");
 
-// 4. Check every literal key the renderer calls exists in en. Everything above compares
+// 3. Check every literal key the renderer calls exists in en. Everything above compares
 // files with each other, so a t("rec.selectSource") that no locale defines passes it.
 // On a miss, translate() (src/i18n/loader.ts) renders the raw "editor.rec.selectSource"
 // marker, and component tests mock t to echo the key, so nothing else catches it either.
@@ -257,6 +242,6 @@ if (hasErrors) {
 	process.exit(1);
 } else {
 	console.log(
-		`i18n check PASSED — all ${compareLocales.length} locales match ${BASE_LOCALE} across ${namespaces.length} namespaces, all ${checkedKeyCount} literal keys in src/ resolve in ${BASE_LOCALE}, and all ${supportedLocales.length} SUPPORTED_LOCALES align with appx.languages and electronLanguages.`,
+		`i18n check PASSED — all ${compareLocales.length} locales match ${BASE_LOCALE} across ${namespaces.length} namespaces, all ${checkedKeyCount} literal keys in src/ resolve in ${BASE_LOCALE}, and all ${supportedLocales.length} SUPPORTED_LOCALES align with electronLanguages.`,
 	);
 }

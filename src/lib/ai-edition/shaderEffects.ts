@@ -47,10 +47,10 @@ export type ShaderEffectCheckLookup = (
 export type ShaderEffectImage = NonNullable<AxcutShaderEffect["image"]>;
 
 /** Copies an image file an effect will read into the project's own folder (`effectImage.ts`),
- *  and rejects with what to tell the agent when the file is no image OpenScreen takes. */
+ *  and rejects with what to tell the agent when the file is no image Manzar takes. */
 export type ShaderEffectImageStore = (sourcePath: string) => Promise<ShaderEffectImage>;
 
-/** What became of the image file a tool call attaches: OpenScreen's copy of it, or why there is
+/** What became of the image file a tool call attaches: Manzar's copy of it, or why there is
  *  none. `runDocumentTool` stores the file first (`effectImageToStore`); the executor reads this. */
 export type ShaderEffectImageStored = { source: string } & (
 	| { image: ShaderEffectImage }

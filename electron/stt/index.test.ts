@@ -388,10 +388,10 @@ describe("SttManager", () => {
 	it("hands the names and terms to every chunk, not only the first", async () => {
 		const mgr = new SttManager();
 		await mgr.init({ modelsBaseDir: "/tmp/fake-stt-models" });
-		await mgr.transcribe({ samples: new Float32Array(200 * 16000), prompt: "OpenScreen, Vulkan" });
+		await mgr.transcribe({ samples: new Float32Array(200 * 16000), prompt: "Manzar, Vulkan" });
 		const prompts = fakeWhisperServer.transcribe.mock.calls.map(([req]) => req.prompt);
 		expect(prompts.length).toBeGreaterThan(1);
-		expect(prompts.every((p) => p === "OpenScreen, Vulkan")).toBe(true);
+		expect(prompts.every((p) => p === "Manzar, Vulkan")).toBe(true);
 	});
 
 	it("retries a failed chunk instead of losing the whole transcription", async () => {

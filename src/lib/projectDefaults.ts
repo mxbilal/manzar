@@ -138,10 +138,10 @@ export type WebcamMask = "rectangle" | "square";
 /**
  * The camera's corner rounding, 0 square to 1 fully round, as a fraction of half the camera's
  * short side. A fraction, so the same value draws the same shape at any size and resolution;
- * at 1 a square camera is a circle. Each proportion starts at its own: a square takes more
- * rounding than a wide camera before it reads as a blob.
+ * at 1 a square camera is a circle. Each proportion starts at its own: a square is a
+ * full circle, like the live one on screen.
  */
-export const DEFAULT_WEBCAM_ROUNDNESS: Record<WebcamMask, number> = { square: 0.7, rectangle: 0.4 };
+export const DEFAULT_WEBCAM_ROUNDNESS: Record<WebcamMask, number> = { square: 1, rectangle: 0.4 };
 
 /** What a stored `rectangle` or `square` drew before the roundness was a setting. */
 const LEGACY_WEBCAM_ROUNDNESS = 0.3;
@@ -256,7 +256,7 @@ export const DEFAULT_PROJECT_APPEARANCE: ProjectAppearanceDefaults = {
 	webcamRoundness: DEFAULT_WEBCAM_ROUNDNESS.square,
 	webcamMirrored: false,
 	webcamReactiveZoom: true,
-	webcamSizePreset: 40,
+	webcamSizePreset: 30,
 	webcamShadowIntensity: 0.6,
 	webcamAnchor: "bottom-right",
 	webcamBackgroundMode: "none",

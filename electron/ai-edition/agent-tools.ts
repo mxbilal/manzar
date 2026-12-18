@@ -1056,7 +1056,7 @@ const effectTargetSchema = z.enum(["image", "text", "both"]);
 const effectValuesSchema = z.record(z.string(), shaderEffectValueSchema);
 // Per parameter, its whole keyframe list; an empty list removes that parameter's animation.
 const effectAnimateSchema = z.record(z.string(), z.array(shaderEffectKeyframeSchema).max(64));
-// The file of the image an effect reads: OpenScreen keeps its own copy of it.
+// The file of the image an effect reads: Manzar keeps its own copy of it.
 const effectImagePathSchema = z.string().min(1).max(4096);
 
 export const addEffectArgs = z.object({
@@ -1659,7 +1659,7 @@ function attachedEffectImage(
 	stored: ShaderEffectImageStored | undefined,
 ): { image: ShaderEffectImage } | { error: string } {
 	if (stored?.source !== source) {
-		return { error: "This OpenScreen cannot give an effect an image: leave `image` out." };
+		return { error: "This Manzar cannot give an effect an image: leave `image` out." };
 	}
 	return stored;
 }
@@ -1897,7 +1897,7 @@ export interface AgentToolOptions {
 	 *  by the async wrapper (`shaderEffectToCheck`). Absent where nothing can: the effect is stored
 	 *  unchecked, and the result says `validated: false`. */
 	checkShaderEffect?: ShaderEffectCheckLookup;
-	/** OpenScreen's copy of the image file this call attaches to an effect, stored beforehand by
+	/** Manzar's copy of the image file this call attaches to an effect, stored beforehand by
 	 *  the async wrapper (`effectImageToStore`), or why it could not be. Absent where nothing can
 	 *  store one: a call that attaches an image is then refused. */
 	effectImage?: ShaderEffectImageStored;
@@ -2213,7 +2213,7 @@ export function executeAgentTool(
 						assetId: load.assetId,
 						note:
 							"Checked: this asset has no cursor-telemetry sidecar. That normally means it " +
-							"was imported rather than recorded with OpenScreen's cursor recorder. This is " +
+							"was imported rather than recorded with Manzar's cursor recorder. This is " +
 							"a fact about the asset, not a limit of yours.",
 					}),
 				};

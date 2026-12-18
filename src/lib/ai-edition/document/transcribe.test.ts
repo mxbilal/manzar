@@ -198,7 +198,7 @@ describe("transcribeAsset native extraction", () => {
 
 	it("passes the project's names and terms", async () => {
 		const doc = makeDoc();
-		doc.project.vocabulary = "OpenScreen, Kubernetes";
+		doc.project.vocabulary = "Manzar, Kubernetes";
 		transcribeMock.mockResolvedValueOnce({
 			segments: [],
 			granularity: "word",
@@ -207,7 +207,7 @@ describe("transcribeAsset native extraction", () => {
 		await transcribeAsset(doc, "asset_1");
 		expect(transcribeMock).toHaveBeenCalledWith(
 			"/tmp/demo.mp4",
-			expect.objectContaining({ prompt: "OpenScreen, Kubernetes" }),
+			expect.objectContaining({ prompt: "Manzar, Kubernetes" }),
 		);
 	});
 });

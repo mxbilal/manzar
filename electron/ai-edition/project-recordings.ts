@@ -127,7 +127,7 @@ async function collectRecordingSet(
 }
 
 /**
- * The recordings `projectId` owns: takes in one of OpenScreen's recordings folders that no
+ * The recordings `projectId` owns: takes in one of Manzar's recordings folders that no
  * other project uses. A video imported from anywhere else is never the project's to delete.
  */
 export async function findProjectRecordings(
@@ -228,7 +228,7 @@ function configuredPath(key: string, managed: ManagedDirs): string {
 	return managedDir ? path.join(managedDir.dir, path.basename(key)) : key;
 }
 
-/** Every take in OpenScreen's recordings folders, newest first. */
+/** Every take in Manzar's recordings folders, newest first. */
 export async function listRecordings(
 	projects: { documents: readonly AxcutDocument[]; unreadable: readonly string[] },
 	recordingsDirs: readonly string[],

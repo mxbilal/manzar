@@ -30,6 +30,46 @@ interface EditorEmptyStateProps {
 	onRecord?: () => void;
 }
 
+/** What a finished recording looks like: the screen on a wallpaper, you in the corner. */
+function StartPicture() {
+	return (
+		<div className={styles.startPicture} aria-hidden="true">
+			<img src="./wallpapers/thumbs/wallpaper1.jpg" alt="" className={styles.startWallpaper} />
+			<div className={styles.startScreen}>
+				<div className={styles.startScreenBar}>
+					<i />
+					<i />
+					<i />
+				</div>
+				<div className={styles.startScreenBody}>
+					<div className={styles.startScreenSide}>
+						<i />
+						<i />
+						<i />
+					</div>
+					<div className={styles.startScreenMain}>
+						<b />
+						<i />
+						<i />
+						<i />
+					</div>
+				</div>
+			</div>
+			<svg className={styles.startCamera} viewBox="0 0 64 64">
+				<circle cx="32" cy="32" r="32" fill="#fff6e5" />
+				<clipPath id="start-camera">
+					<circle cx="32" cy="32" r="29" />
+				</clipPath>
+				<g clipPath="url(#start-camera)">
+					<rect width="64" height="64" fill="#f5a83b" />
+					<circle cx="32" cy="26" r="10" fill="#1b1e25" />
+					<path d="M12 64c0-14 9-22 20-22s20 8 20 22Z" fill="#1b1e25" />
+				</g>
+			</svg>
+		</div>
+	);
+}
+
 export function EditorEmptyState({
 	hasProject,
 	showLoadProjectButton = true,
@@ -161,7 +201,7 @@ export function EditorEmptyState({
 					<DialogHeader className={styles.previewEmptyDialogHeader}>
 						<div className={styles.previewEmptyDialogHeaderInner}>
 							<img
-								src="./openscreen.png"
+								src="./manzar.png"
 								alt=""
 								aria-hidden="true"
 								className={styles.previewEmptyDialogLogo}
@@ -195,51 +235,53 @@ export function EditorEmptyState({
 			</Dialog>
 
 			<div className={styles.previewEmptyInner}>
-				<img src="./openscreen.png" alt="" aria-hidden="true" className={styles.previewEmptyLogo} />
-				<div className={styles.previewEmptyHeading}>
-					<h2 className={styles.previewEmptyTitle}>
-						{hasProject ? t("emptyState.titleHasAsset") : t("emptyState.title")}
-					</h2>
-					<p className={styles.previewEmptyDescription}>
-						{hasProject ? t("emptyState.descriptionHasAsset") : t("emptyState.description")}
-					</p>
-				</div>
-				<div className={styles.previewEmptyActions}>
-					{recordLeads ? (
-						<button type="button" onClick={onRecord} className={styles.previewEmptyPrimaryButton}>
-							<Circle className={styles.previewEmptyButtonIcon} fill="currentColor" />
-							{t("emptyState.recordButton")}
-						</button>
-					) : null}
-					<button
-						type="button"
-						onClick={() => void handleImportVideo()}
-						className={
-							recordLeads ? styles.previewEmptySecondaryButton : styles.previewEmptyPrimaryButton
-						}
-					>
-						<Film className={styles.previewEmptyButtonIcon} />
-						{hasProject ? t("emptyState.importVideoButton") : t("emptyState.newProjectButton")}
-					</button>
-					{showLoadProjectButton && !hasProject ? (
-						// A link once recording leads: the third way in, and the rarest on a first run.
+				<StartPicture />
+				<div className={styles.previewEmptyCopy}>
+					<div className={styles.previewEmptyHeading}>
+						<h2 className={styles.previewEmptyTitle}>
+							{hasProject ? t("emptyState.titleHasAsset") : t("emptyState.title")}
+						</h2>
+						<p className={styles.previewEmptyDescription}>
+							{hasProject ? t("emptyState.descriptionHasAsset") : t("emptyState.description")}
+						</p>
+					</div>
+					<div className={styles.previewEmptyActions}>
+						{recordLeads ? (
+							<button type="button" onClick={onRecord} className={styles.previewEmptyPrimaryButton}>
+								<Circle className={styles.previewEmptyButtonIcon} fill="currentColor" />
+								{t("emptyState.recordButton")}
+							</button>
+						) : null}
 						<button
 							type="button"
-							onClick={() => void handleLoadProject()}
+							onClick={() => void handleImportVideo()}
 							className={
-								recordLeads ? styles.previewEmptyLinkButton : styles.previewEmptySecondaryButton
+								recordLeads ? styles.previewEmptySecondaryButton : styles.previewEmptyPrimaryButton
 							}
 						>
-							<FolderOpen className={styles.previewEmptyButtonIcon} />
-							{t("emptyState.loadProjectButton")}
+							<Film className={styles.previewEmptyButtonIcon} />
+							{hasProject ? t("emptyState.importVideoButton") : t("emptyState.newProjectButton")}
 						</button>
-					) : null}
+						{showLoadProjectButton && !hasProject ? (
+							// A link once recording leads: the third way in, and the rarest on a first run.
+							<button
+								type="button"
+								onClick={() => void handleLoadProject()}
+								className={
+									recordLeads ? styles.previewEmptyLinkButton : styles.previewEmptySecondaryButton
+								}
+							>
+								<FolderOpen className={styles.previewEmptyButtonIcon} />
+								{t("emptyState.loadProjectButton")}
+							</button>
+						) : null}
+					</div>
+					<p className={styles.previewEmptyHint}>{t("emptyState.supportedFormats")}</p>
+					<p className={styles.previewEmptyDragHint}>
+						<Upload className={styles.previewEmptyDragHintIcon} />
+						{t("emptyState.dragDropHint")}
+					</p>
 				</div>
-				<p className={styles.previewEmptyHint}>{t("emptyState.supportedFormats")}</p>
-				<p className={styles.previewEmptyDragHint}>
-					<Upload className={styles.previewEmptyDragHintIcon} />
-					{t("emptyState.dragDropHint")}
-				</p>
 			</div>
 		</div>
 	);

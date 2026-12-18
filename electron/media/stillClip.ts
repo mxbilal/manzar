@@ -1,7 +1,7 @@
 /**
  * A still image as a clip: a silent video of the image, made once, at import.
  *
- * Not an `image` asset kind on purpose. A new kind makes every older OpenScreen refuse the
+ * Not an `image` asset kind on purpose. A new kind makes every older Manzar refuse the
  * whole project (the asset enum is parsed strictly), and a real image source would need a
  * decode path of its own in every GPU backend and in both the preview and the export, which
  * must stay identical. A generated video goes down the path every recording already takes,
@@ -211,7 +211,7 @@ export async function ensureStillClip(
 	recordingsDir: string,
 ): Promise<StillClip> {
 	const ffmpeg = resolveFfmpeg();
-	if (!ffmpeg) throw new Error("OpenScreen found no ffmpeg to turn the image into a clip with.");
+	if (!ffmpeg) throw new Error("Manzar found no ffmpeg to turn the image into a clip with.");
 	const absolute = path.resolve(imagePath);
 	const image = await stat(absolute);
 	const size = await probeImageSize(ffmpeg, absolute);

@@ -122,7 +122,7 @@ export async function requestMacCursorAccessibilityAccess(): Promise<MacCursorAc
 		return { success: true, granted: true, status: "granted", accessibilityTrusted: true };
 	}
 
-	// The return value is the signal, not a side effect: it says whether OpenScreen.app
+	// The return value is the signal, not a side effect: it says whether Manzar.app
 	// itself is trusted, independently of whether the child helper can be launched.
 	//
 	// `false`, so this is a silent read. Prompting here would ask for Accessibility
@@ -133,7 +133,7 @@ export async function requestMacCursorAccessibilityAccess(): Promise<MacCursorAc
 	// Nothing is lost on the one path that does ask the user for the grant: reaching
 	// `not-determined` means the helper RAN, and it calls AXIsProcessTrustedWithOptions
 	// with kAXTrustedCheckOptionPrompt itself on every start
-	// (OpenScreenMacOSCursorHelper/main.swift), which is what puts OpenScreen in the
+	// (OpenScreenMacOSCursorHelper/main.swift), which is what puts Manzar in the
 	// Accessibility list for the user to tick.
 	let accessibilityTrusted = false;
 	try {

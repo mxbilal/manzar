@@ -1,4 +1,4 @@
-/* OpenScreen Editor v4 shell — Media / Edit / Rec modes.
+/* Manzar Editor v4 shell — Media / Edit / Rec modes.
  * Ported 1:1 from design/OpenScreen Editor v4.dc.html. All colors read the
  * global --* design tokens (src/styles/design-tokens.css); dark is the hero
  * look, light is a full token swap handled by the token layer. */
@@ -96,8 +96,6 @@
 	gap: 9px;
 	flex-shrink: 0;
 }
-/* Transparent aperture mark: no plate behind it, so it needs a touch more box
-   than a filled tile would to hold the same optical weight next to the wordmark. */
 .brand img {
 	width: 24px;
 	height: 24px;
@@ -229,7 +227,7 @@
 	scrollbar-width: thin;
 }
 .appMenuSub .appMenuRow[aria-checked="true"] {
-	color: var(--accent);
+	color: var(--accent-text);
 	font-weight: 600;
 }
 .appMenuSep {
@@ -261,7 +259,7 @@
 }
 .iconBtn.on {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-text);
 }
 .ghostBtn {
 	display: inline-flex;
@@ -663,7 +661,7 @@
 	color: var(--fg);
 }
 .facetRail button[aria-pressed="true"] {
-	color: var(--accent);
+	color: var(--accent-text);
 	background: var(--accent-soft);
 }
 
@@ -825,7 +823,7 @@
 }
 .importBtn:hover {
 	border-color: var(--accent);
-	color: var(--accent);
+	color: var(--accent-text);
 	background: var(--accent-wash);
 }
 .mediaDetail {
@@ -1079,7 +1077,7 @@
 .recToggleBtn.on {
 	background: var(--accent-soft);
 	border-color: var(--accent-border);
-	color: var(--accent);
+	color: var(--accent-text);
 }
 .recActions {
 	flex-shrink: 0;
@@ -1160,7 +1158,7 @@
 }
 .recMenuRow.active {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-text);
 }
 
 /* ─── REC-MODE SOURCE PICKER MODAL ──────────────────────────────────── */
@@ -2017,7 +2015,7 @@
 	/* The clip is accent-filled: an accent-tinted hover vanishes into it. */
 	border-color: #fff;
 	background: #fff;
-	color: var(--accent);
+	color: var(--accent-text);
 }
 .tlClipDuration {
 	font: 500 12px/1.2 var(--font-body);
@@ -2052,7 +2050,7 @@
 	border: 2px dashed var(--accent);
 	border-radius: 11px;
 	background: var(--accent-wash);
-	color: var(--accent);
+	color: var(--accent-text);
 	font-size: 12.5px;
 	font-weight: 600;
 	pointer-events: none;

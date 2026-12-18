@@ -5,7 +5,7 @@
 // `crates/compositor-view-napi/src/lib.rs`). Both callers used to compute that total as
 // `sum(sourceEndSec - sourceStartSec) * fps`, which ignores speed regions entirely.
 //
-// That is the "frozen at ~80%" in OpenScreen#371, quite literally. A clip covered by a 1.25x
+// That is the "frozen at ~80%" in Manzar#371, quite literally. A clip covered by a 1.25x
 // speed region emits `duration * fps / 1.25` frames — exactly 80% of what that formula
 // predicts — so the bar climbed to 80%, stopped, and the export finished there. The audio
 // phase stalling on the render thread made it read as a hang, but even with instant audio

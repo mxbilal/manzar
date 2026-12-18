@@ -8,17 +8,17 @@
 
 import type { InstallChannel } from "./install-channel";
 
-export const WEBSITE_URL = "https://getopenscreen.com";
+export const WEBSITE_URL = "https://github.com/mxbilal/manzar";
 /** The brand spelling, for the surfaces we render ourselves. NOT `app.name`: that resolves to
- *  electron-builder's `productName` ("Openscreen") when packaged and to package.json's `name`
+ *  electron-builder's `productName` ("Manzar") when packaged and to package.json's `name`
  *  ("openscreen") in dev, so the About box would disagree with its own title bar. */
-export const PRODUCT_NAME = "OpenScreen";
+export const PRODUCT_NAME = "Manzar";
 /** The collective form, and deliberately NOT the whole of LICENSE. LICENSE carries two holders:
  *  Siddharth Vaddem, who created the project — MIT obliges us to keep that notice on a codebase
  *  that still contains his code — and the contributors collectively. This is the line every user
  *  sees, so it names the group that maintains the app rather than one person who no longer does.
  *
- *  "contributors" and not "OpenScreen": getopenscreen is a GitHub organisation, not a legal
+ *  "contributors" and not "Manzar": getopenscreen is a GitHub organisation, not a legal
  *  entity, and copyright cannot vest in something that does not exist. Each author keeps their
  *  own; this is shorthand for all of them.
  *
@@ -45,7 +45,7 @@ export interface AboutFacts {
 	node: string;
 }
 
-/** The block under "Openscreen <version>". Untranslated on purpose: every line is a version
+/** The block under "Manzar <version>". Untranslated on purpose: every line is a version
  *  number, a platform identifier or a URL, and a pasted bug report reads the same whatever
  *  locale the reporter runs.
  *

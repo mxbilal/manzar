@@ -2,7 +2,7 @@
 // this process. The document tools are the in-app server's own, run by the same
 // executor; the media tools around them record, export and look at the result.
 //
-// When the OpenScreen app runs, it is the authority: each document tool call is
+// When the Manzar app runs, it is the authority: each document tool call is
 // forwarded to it (app-channel.ts), so the project open in its editor is edited
 // there, live, and checkpoints live in one place. With no app, the calls run here
 // on the project files, where no editor can hold one.
@@ -33,7 +33,7 @@ export async function serveMcpOverStdio(options: {
 	openVideo: MediaToolDeps["openVideo"];
 	renderFrames?: MediaToolDeps["renderFrames"];
 	images?: MediaToolDeps["images"];
-	/** A newer OpenScreen to tell the agent about (update-notice.ts). */
+	/** A newer Manzar to tell the agent about (update-notice.ts). */
 	updateNotice?: string;
 	/** The client went away: nothing is left to serve. */
 	onClose(): void;

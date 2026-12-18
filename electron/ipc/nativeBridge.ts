@@ -61,7 +61,7 @@ export interface NativeBridgeContext {
 	 */
 	getNativeWindowHandle?: (sender: import("electron").WebContents) => Buffer | null;
 	getAiEditionDocuments: () => DocumentService;
-	/** OpenScreen's recordings folders, the current one first. Absent: deleting a project keeps its recordings. */
+	/** Manzar's recordings folders, the current one first. Absent: deleting a project keeps its recordings. */
 	getRecordingsDirs?: () => { dirs: string[]; registryDir: string };
 	/** The one shared style preset service — it serialises writes per instance. */
 	getStylePresets: () => StylePresetService;

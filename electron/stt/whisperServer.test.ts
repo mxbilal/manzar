@@ -321,8 +321,8 @@ describe("WhisperServerManager", () => {
 		});
 
 		it("sends the project's names and terms as a glossary prompt", async () => {
-			const sent = await captureFormField("auto", "  OpenScreen, whisper.cpp. \n", "prompt");
-			expect(sent).toBe("Glossary: OpenScreen, whisper.cpp.");
+			const sent = await captureFormField("auto", "  Manzar, whisper.cpp. \n", "prompt");
+			expect(sent).toBe("Glossary: Manzar, whisper.cpp.");
 		});
 
 		it("sends no prompt field when the names and terms are blank", async () => {

@@ -129,7 +129,7 @@ const ARGS: Record<string, unknown> = {
 	},
 	// The fixture has no translation layer, so this one is refused.
 	removeCaptionTranslation: { language: "fr" },
-	setVocabulary: { vocabulary: "OpenScreen, Whisper" },
+	setVocabulary: { vocabulary: "Manzar, Whisper" },
 };
 
 /** ponytail: the fixture starts from a FIXED instant. `createEmptyDocument` reads
@@ -241,7 +241,7 @@ function toolsFor(document: AxcutDocument) {
 describe("the tool surface handed to the model", () => {
 	// No count in the title: the number moved twice without either copy of the
 	// roster following, and a title is the one place a stale number cannot fail.
-	it("is exactly the tools OpenScreen declares, in that order", () => {
+	it("is exactly the tools Manzar declares, in that order", () => {
 		const { tools } = toolsFor(fixtureDocument());
 		expect(tools.map((t) => t.name)).toEqual(OPENSCREEN_TOOLS);
 	});

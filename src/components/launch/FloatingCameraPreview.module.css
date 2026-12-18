@@ -1,73 +1,101 @@
-.preview {
-	-webkit-app-region: drag;
+/* 16px on each side is CAMERA_PREVIEW_PADDING: room for the ring and the shadow. */
+.circle {
 	position: relative;
-	display: grid;
-	place-items: center;
-	width: calc(100% - 16px);
-	height: calc(100% - 16px);
-	margin: 8px;
-	overflow: hidden;
-	border-radius: 12px;
-	background: #09090b;
-	color: #a1a1aa;
-	font-size: 12px;
+	width: calc(100vw - 32px);
+	height: calc(100vh - 32px);
+	margin: 16px;
+	border-radius: 50%;
+	box-shadow: 0 0 0 3px #fff6e5, 0 4px 12px rgba(0, 0, 0, 0.38);
 	cursor: grab;
+	touch-action: none;
+	user-select: none;
 }
 
-.preview img {
-	position: absolute;
-	inset: 0;
+.circle[data-dragging] {
+	cursor: grabbing;
+}
+
+.nativeDrag {
+	-webkit-app-region: drag;
+}
+
+.face {
+	display: grid;
 	width: 100%;
 	height: 100%;
-	object-fit: contain;
-	object-position: center;
-}
-
-.hide {
-	-webkit-app-region: no-drag;
-	position: absolute;
-	top: 8px;
-	right: 8px;
-	display: grid;
 	place-items: center;
-	width: 28px;
-	height: 28px;
+	overflow: hidden;
 	border-radius: 50%;
-	background: #09090bbf;
-	color: #f4f4f5;
-	cursor: pointer;
+	background: #1b1e25;
+	color: #b4b8c1;
+	font-size: 12px;
+	text-align: center;
 }
 
-.hide:focus-visible {
-	outline: 2px solid #10b981;
+/* Mirrored like every self-view. The recording itself is not. */
+.face img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scaleX(-1);
+	pointer-events: none;
 }
 
-.sizeControls {
+.face span {
+	padding: 0 16px;
+}
+
+.controls {
 	-webkit-app-region: no-drag;
 	position: absolute;
-	bottom: 8px;
+	bottom: 14%;
 	left: 50%;
 	display: flex;
 	gap: 4px;
 	transform: translateX(-50%);
+	opacity: 0;
+	transition: opacity 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.sizeControls button {
+.circle:hover .controls,
+.controls:focus-within,
+.nativeDrag .controls {
+	opacity: 1;
+}
+
+.circle[data-dragging] .controls {
+	opacity: 0;
+}
+
+.controls button {
 	display: grid;
-	place-items: center;
 	width: 28px;
 	height: 28px;
+	place-items: center;
 	border-radius: 50%;
-	background: #09090bbf;
-	color: #f4f4f5;
+	background: rgba(27, 30, 37, 0.82);
+	color: #fff6e5;
 	cursor: pointer;
+	transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.sizeControls button:disabled {
-	opacity: 0.4;
+.controls button:hover:not(:disabled) {
+	background: #1b1e25;
+}
+
+.controls button:disabled {
+	color: rgba(255, 246, 229, 0.4);
 	cursor: default;
 }
 
-.sizeControls button:focus-visible {
-	outline: 2px solid #10b981;
+.controls button:focus-visible {
+	outline: 2px solid #f5a83b;
+	outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.controls,
+	.controls button {
+		transition: none;
+	}
 }

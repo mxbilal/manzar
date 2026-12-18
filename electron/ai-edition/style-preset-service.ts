@@ -1,6 +1,6 @@
 // StylePresetService — main-process owner of the user's style presets.
 // One `<name>.openscreenpreset` JSON per preset, in a folder the user can see (Documents/
-// OpenScreen Presets in production), so presets can be shared by copying files. The folder
+// Manzar Presets in production), so presets can be shared by copying files. The folder
 // is read on every `list`, which is what makes a file dropped into it show up.
 //
 // The directory is injected, like DocumentService's, so this module stays free of any

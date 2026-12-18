@@ -7,7 +7,6 @@ import os from "node:os";
 import path from "node:path";
 import { app } from "electron";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { sendUsagePing, setUsagePingEnabled } from "../usage-ping";
 import { runCli } from "./cliMain";
 
 const mocks = vi.hoisted(() => ({
@@ -76,7 +75,7 @@ beforeEach(() => {
 	streamErrorListeners = new Map(
 		[process.stdout, process.stderr].map((stream) => [stream, new Set(stream.listeners("error"))]),
 	);
-	mocks.userData = mkdtempSync(path.join(os.tmpdir(), "cli-usage-ping-"));
+	mocks.userData = mkdtempSync(path.join(os.tmpdir(), "cli-main-"));
 	mocks.isPackaged = false;
 	mocks.channel = "nsis";
 	mocks.serve.mockClear();
@@ -111,41 +110,18 @@ afterEach(() => {
 	rmSync(mocks.userData, { recursive: true, force: true });
 });
 
-/** Runs `openscreen mcp` up to the point its server is listening and the ping went out. */
+/** Runs `openscreen mcp` up to the point its server is listening. */
 async function runMcp() {
 	runCli({ kind: "mcp" });
 	await vi.waitFor(() => expect(mocks.serve).toHaveBeenCalled());
 	await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-describe("openscreen mcp usage ping", () => {
-	it("pings once, as the mcp surface, and writes nothing to stdout", async () => {
+describe("openscreen mcp", () => {
+	it("reports nothing to anyone and writes nothing to stdout", async () => {
 		await runMcp();
-		expect(fetchMock).toHaveBeenCalledTimes(1);
-		const body = JSON.parse(String(fetchMock.mock.calls[0][1].body));
-		expect(body.properties).toMatchObject({
-			version: "2.1.0",
-			channel: "nsis",
-			surface: "mcp",
-		});
+		expect(fetchMock).not.toHaveBeenCalled();
 		expect(stdoutWrite).not.toHaveBeenCalled();
-	});
-
-	it("honours the tray toggle and DO_NOT_TRACK", async () => {
-		setUsagePingEnabled(mocks.userData, false);
-		await runMcp();
-		setUsagePingEnabled(mocks.userData, true);
-		vi.stubEnv("DO_NOT_TRACK", "1");
-		await runMcp();
-		expect(fetchMock).not.toHaveBeenCalled();
-	});
-
-	it("counts a day the app already counted only once", async () => {
-		const facts = { version: "2.1.0", os: "linux", arch: "x64", channel: "nsis" } as const;
-		await sendUsagePing(mocks.userData, { ...facts, surface: "app" });
-		fetchMock.mockClear();
-		await runMcp();
-		expect(fetchMock).not.toHaveBeenCalled();
 	});
 });
 
@@ -196,7 +172,7 @@ describe("macOS MCP update shutdown", () => {
 	});
 });
 
-// The user who only reaches OpenScreen through an agent: the notice the cache holds has to reach
+// The user who only reaches Manzar through an agent: the notice the cache holds has to reach
 // the server it starts, or it is never said.
 describe("openscreen mcp update notice", () => {
 	function cacheLookup(latestVersion: string, checkedAt = Date.now()) {
@@ -211,7 +187,7 @@ describe("openscreen mcp update notice", () => {
 		cacheLookup("9.9.9");
 		await runMcp();
 		expect(mocks.serve.mock.calls[0][0].updateNotice).toContain(
-			"OpenScreen 9.9.9 is available; this is 2.1.0.",
+			"Manzar 9.9.9 is available; this is 2.1.0.",
 		);
 		// The cache is fresh, so the background lookup did not go out.
 		expect(mocks.netFetch).not.toHaveBeenCalled();

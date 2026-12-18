@@ -1,4 +1,4 @@
-// How this copy of OpenScreen was installed, and therefore WHO is allowed to update it.
+// How this copy of Manzar was installed, and therefore WHO is allowed to update it.
 //
 // On the Microsoft Store, Flathub, Snap and Nix the package manager already updates the app.
 // A second updater there is not merely redundant: inside an MSIX container the install

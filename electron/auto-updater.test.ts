@@ -13,8 +13,8 @@ import {
 } from "./auto-updater";
 
 const { PER_USER_DIR, PER_USER_EXE } = vi.hoisted(() => {
-	const dir = "C:\\Users\\Hélène\\AppData\\Local\\Programs\\Openscreen";
-	return { PER_USER_DIR: dir, PER_USER_EXE: `${dir}\\Openscreen.exe` };
+	const dir = "C:\\Users\\Hélène\\AppData\\Local\\Programs\\Manzar";
+	return { PER_USER_DIR: dir, PER_USER_EXE: `${dir}\\Manzar.exe` };
 });
 
 /** Both hives answer; `reg export` writes the per-user location as UTF-16, like reg.exe. */
@@ -270,7 +270,7 @@ describe("self-update flow", () => {
 	// A bare /S run would move the per-user copy to Program Files behind UAC (rc.1 defect).
 	it.each([
 		[PER_USER_EXE, "HKCU"],
-		["C:\\Program Files\\Openscreen\\Openscreen.exe", "HKLM"],
+		["C:\\Program Files\\Manzar\\Manzar.exe", "HKLM"],
 	])("pins the running copy (%s) when both installs answer", async (exe, hive) => {
 		const platform = Object.getOwnPropertyDescriptor(process, "platform");
 		Object.defineProperty(process, "platform", { value: "win32" });
@@ -432,10 +432,8 @@ describe("isPerUserCopy", () => {
 	});
 
 	it("does not mistake the per-machine copy, or a sibling folder, for it", () => {
-		expect(isPerUserCopy("C:\\Program Files\\Openscreen\\Openscreen.exe", PER_USER_DIR)).toBe(
-			false,
-		);
-		expect(isPerUserCopy(`${PER_USER_DIR}2\\Openscreen.exe`, PER_USER_DIR)).toBe(false);
+		expect(isPerUserCopy("C:\\Program Files\\Manzar\\Manzar.exe", PER_USER_DIR)).toBe(false);
+		expect(isPerUserCopy(`${PER_USER_DIR}2\\Manzar.exe`, PER_USER_DIR)).toBe(false);
 	});
 
 	it("refuses to guess without a per-user location", () => {

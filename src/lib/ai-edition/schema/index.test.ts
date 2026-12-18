@@ -135,7 +135,7 @@ describe("axcut-schema v9", () => {
 		]);
 	});
 
-	it("annotationRegionSchema accepts OpenScreen-shape regions", () => {
+	it("annotationRegionSchema accepts Manzar-shape regions", () => {
 		const region = annotationRegionSchema.parse({
 			id: "ann_1",
 			startMs: 0,

@@ -1,4 +1,4 @@
-// The image a shader effect reads with `image(uv)`: OpenScreen keeps its own copy.
+// The image a shader effect reads with `image(uv)`: Manzar keeps its own copy.
 //
 // An effect names its image by a file the agent gives. That file is the user's: it can move, be
 // edited or be deleted, and the effect would then draw nothing with no word of why. So the bytes
@@ -44,7 +44,7 @@ export async function storeEffectImage(
 	const notAnImage = new Error(`"${sourcePath}" is not a PNG or a JPEG.`);
 	if (!EXTENSIONS.has(path.extname(sourcePath).toLowerCase())) throw notAnImage;
 	const info = await stat(sourcePath).catch(() => null);
-	if (!info?.isFile()) throw new Error(`"${sourcePath}" is not a file OpenScreen can read.`);
+	if (!info?.isFile()) throw new Error(`"${sourcePath}" is not a file Manzar can read.`);
 	const tooLarge = new Error(
 		`"${sourcePath}" is larger than 32 MB, the most an effect's image may be.`,
 	);

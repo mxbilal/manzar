@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <defs><mask id="m"><rect width="1024" height="1024" fill="#fff"/><circle cx="640" cy="672" r="142" fill="#000"/></mask></defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#1B1E25"/>
+  <path mask="url(#m)" fill="#F5A83B" d="M300 760V500C300 372 442 350 512 226c70 124 212 146 212 274v260a22 22 0 0 1-22 22H322a22 22 0 0 1-22-22Z"/>
+  <circle cx="640" cy="672" r="110" fill="#FFF6E5"/>
+</svg>

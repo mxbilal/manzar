@@ -12,7 +12,6 @@
 		"checkForUpdates": "بررسی به‌روزرسانی",
 		"update": "به‌روزرسانی",
 		"updateTo": "به‌روزرسانی به نسخهٔ {{version}}",
-		"usagePing": "ارسال آمار ناشناس استفاده",
 		"viewRelease": "مشاهدهٔ جزئیات نسخه",
 		"downloadUpdate": "دریافت به‌روزرسانی",
 		"restartNow": "اکنون راه‌اندازی مجدد شود",
@@ -41,9 +40,9 @@
 		"zoomOut": "کوچک‌نمایی",
 		"toggleFullScreen": "ورود به تمام‌صفحه یا خروج از آن",
 		"recordingStatus": "در حال ضبط {{source}}",
-		"about": "دربارهٔ OpenScreen",
+		"about": "دربارهٔ Manzar",
 		"services": "خدمات",
-		"hide": "پنهان کردن OpenScreen",
+		"hide": "پنهان کردن Manzar",
 		"hideOthers": "پنهان کردن سایر برنامه‌ها",
 		"unhide": "نمایش همه",
 		"saveDiagnostics": "ذخیرهٔ اطلاعات عیب‌یابی",
@@ -52,16 +51,13 @@
 		"closeNotification": "بستن اعلان"
 	},
 	"updates": {
-		"available": "نسخهٔ {{latestVersion}} از OpenScreen آمادهٔ دریافت است. نسخهٔ فعلی شما {{currentVersion}} است.",
-		"current": "OpenScreen به‌روز است (نسخهٔ {{currentVersion}}).",
-		"readyToInstall": "نسخهٔ {{latestVersion}} از OpenScreen دریافت شد. برای پایان نصب، برنامه را دوباره اجرا کنید.",
+		"available": "نسخهٔ {{latestVersion}} از Manzar آمادهٔ دریافت است. نسخهٔ فعلی شما {{currentVersion}} است.",
+		"current": "Manzar به‌روز است (نسخهٔ {{currentVersion}}).",
+		"readyToInstall": "نسخهٔ {{latestVersion}} از Manzar دریافت شد. برای پایان نصب، برنامه را دوباره اجرا کنید.",
 		"blockedRecording": "پیش از نصب به‌روزرسانی، ضبط را تمام کنید.",
-		"blockedLocation": "پیش از به‌روزرسانی، OpenScreen را به پوشهٔ Applications منتقل کنید.",
+		"blockedLocation": "پیش از به‌روزرسانی، Manzar را به پوشهٔ Applications منتقل کنید.",
 		"failed": "بررسی به‌روزرسانی ممکن نشد.",
 		"downloadFailed": "دریافت به‌روزرسانی ممکن نشد."
-	},
-	"usagePing": {
-		"notSaved": "OpenScreen نتوانست این انتخاب را ذخیره کند، بنابراین تغییری نکرد."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} پیکسل بر ثانیه",

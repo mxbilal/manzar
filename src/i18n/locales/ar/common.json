@@ -12,7 +12,6 @@
 		"checkForUpdates": "التحقق من وجود تحديثات",
 		"update": "تحديث",
 		"updateTo": "التحديث إلى {{version}}",
-		"usagePing": "إرسال إحصاء استخدام مجهول الهوية",
 		"viewRelease": "عرض الإصدار",
 		"downloadUpdate": "تنزيل التحديث",
 		"restartNow": "إعادة التشغيل الآن",
@@ -41,9 +40,9 @@
 		"zoomOut": "تصغير",
 		"toggleFullScreen": "ملء الشاشة",
 		"recordingStatus": "جاري التسجيل: {{source}}",
-		"about": "حول OpenScreen",
+		"about": "حول Manzar",
 		"services": "خدمات",
-		"hide": "إخفاء OpenScreen",
+		"hide": "إخفاء Manzar",
 		"hideOthers": "إخفاء الآخرين",
 		"unhide": "إظهار الكل",
 		"saveDiagnostics": "حفظ التشخيصات",
@@ -52,16 +51,13 @@
 		"closeNotification": "إغلاق الإشعار"
 	},
 	"updates": {
-		"available": "يتوفر OpenScreen {{latestVersion}}. الإصدار المثبت هو {{currentVersion}}.",
-		"current": "OpenScreen محدّث ({{currentVersion}}).",
-		"readyToInstall": "تم تنزيل OpenScreen {{latestVersion}}. أعد التشغيل لإكمال التثبيت.",
+		"available": "يتوفر Manzar {{latestVersion}}. الإصدار المثبت هو {{currentVersion}}.",
+		"current": "Manzar محدّث ({{currentVersion}}).",
+		"readyToInstall": "تم تنزيل Manzar {{latestVersion}}. أعد التشغيل لإكمال التثبيت.",
 		"blockedRecording": "أنهِ التسجيل قبل تثبيت التحديث.",
-		"blockedLocation": "انقل OpenScreen إلى مجلد التطبيقات قبل التحديث.",
+		"blockedLocation": "انقل Manzar إلى مجلد التطبيقات قبل التحديث.",
 		"failed": "تعذّر التحقق من وجود تحديثات.",
 		"downloadFailed": "تعذّر تنزيل التحديث."
-	},
-	"usagePing": {
-		"notSaved": "تعذّر على OpenScreen حفظ هذا الاختيار، لذا لم يتغيّر."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} بكسل/ثانية",

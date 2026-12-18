@@ -35,7 +35,7 @@ const PROJECT_FILE_EXTENSION = ".openscreen";
 // Older builds stored these same v3/v4 AxcutDocuments under `.axcut`. We read
 // them for back-compat and rename them to PROJECT_FILE_EXTENSION on access.
 const LEGACY_PROJECT_FILE_EXTENSION = ".axcut";
-// Which project the app's editor holds, for the OpenScreen processes beside it
+// Which project the app's editor holds, for the Manzar processes beside it
 // (`openscreen mcp`): see markOpenInEditor. Not a `.openscreen`, so never listed.
 const OPEN_IN_EDITOR_FILE = ".open-in-editor.json";
 
@@ -80,7 +80,7 @@ export class DocumentNotFoundError extends Error {
 export class ProjectOpenInEditorError extends Error {
 	constructor(public readonly projectId: string) {
 		super(
-			"The edit was NOT applied: this project is open in the OpenScreen editor, and the editor could not be reached to apply it there (a file edit would be overwritten by its next save). Retry in a moment. If it is refused again, ask the user to close the project in OpenScreen, or to restart or update OpenScreen.",
+			"The edit was NOT applied: this project is open in the Manzar editor, and the editor could not be reached to apply it there (a file edit would be overwritten by its next save). Retry in a moment. If it is refused again, ask the user to close the project in Manzar, or to restart or update Manzar.",
 		);
 		this.name = "ProjectOpenInEditorError";
 	}
@@ -330,7 +330,7 @@ export class DocumentService {
 
 	/**
 	 * Records which project this process's editor holds (`null`: none), for the other
-	 * OpenScreen processes that write projects. `openscreen mcp` runs beside the app
+	 * Manzar processes that write projects. `openscreen mcp` runs beside the app
 	 * with no editor of its own to ask, and a file edit to a project the editor holds
 	 * is lost on the editor's next save (#1138).
 	 *
@@ -355,7 +355,7 @@ export class DocumentService {
 	}
 
 	/**
-	 * The project an OpenScreen editor holds, in this process or another, or `null`.
+	 * The project an Manzar editor holds, in this process or another, or `null`.
 	 * ponytail: liveness is by pid alone, so a pid reused after the app crashed keeps
 	 * its project "open" until the app's editor runs again. That refuses, never loses.
 	 */

@@ -95,10 +95,10 @@ describe("withVocabulary", () => {
 	const empty = createEmptyDocument({ projectId: "p1", title: "Demo" });
 
 	it("stores the trimmed names and terms on the project, and they survive a save", () => {
-		const next = withVocabulary(empty, "  OpenScreen, whisper.cpp\n");
-		expect(next?.project.vocabulary).toBe("OpenScreen, whisper.cpp");
+		const next = withVocabulary(empty, "  Manzar, whisper.cpp\n");
+		expect(next?.project.vocabulary).toBe("Manzar, whisper.cpp");
 		const reloaded = parseDocumentFile(JSON.parse(JSON.stringify(next)));
-		expect(reloaded.project.vocabulary).toBe("OpenScreen, whisper.cpp");
+		expect(reloaded.project.vocabulary).toBe("Manzar, whisper.cpp");
 	});
 
 	it("returns null when nothing changed, so a blur does not add an undo step", () => {

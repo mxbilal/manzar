@@ -3,10 +3,7 @@ import path from "node:path";
 import { nativeImage } from "electron";
 
 /** Read the native camera's atomic latest-frame mailbox, with no queued reads. */
-export function watchWindowsCameraPreview(
-	file: string,
-	onFrame: (jpeg: string, aspectRatio: number) => void,
-) {
+export function watchWindowsCameraPreview(file: string, onFrame: (jpeg: string) => void) {
 	let cancelled = false;
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const read = async () => {
@@ -26,12 +23,12 @@ export function watchWindowsCameraPreview(
 				return;
 			const image = nativeImage.createFromBitmap(data.subarray(54), { width, height });
 			if (!image.isEmpty() && width > 0 && height > 0) {
-				onFrame(`data:image/jpeg;base64,${image.toJPEG(70).toString("base64")}`, width / height);
+				onFrame(`data:image/jpeg;base64,${image.toJPEG(70).toString("base64")}`);
 			}
 		} catch {
 			// No first frame yet, or Windows still has the replaced file open.
 		} finally {
-			if (!cancelled) timer = setTimeout(() => void read(), 200);
+			if (!cancelled) timer = setTimeout(() => void read(), 50);
 		}
 	};
 	void read();

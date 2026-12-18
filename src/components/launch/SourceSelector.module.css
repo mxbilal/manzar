@@ -1,5 +1,5 @@
 .glassContainer {
-	background: #14171c;
+	background: #1b1e25;
 	border-radius: 20px;
 	corner-shape: squircle;
 	/*
@@ -15,7 +15,7 @@
 	corner-shape: squircle;
 	border-radius: 14px;
 	background: #0f1216;
-	border: 1.5px solid #242932;
+	border: 1.5px solid #2e323c;
 	overflow: hidden;
 	cursor: pointer;
 	transition:
@@ -34,12 +34,12 @@
 }
 
 .selected {
-	border-color: #10b981;
-	box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+	border-color: #f5a83b;
+	box-shadow: 0 0 0 3px rgba(245, 168, 59, 0.16);
 }
 
 .selected:hover {
-	border-color: #10b981;
+	border-color: #f5a83b;
 	transform: translateY(-2px);
 }
 

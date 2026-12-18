@@ -12,7 +12,6 @@
 		"checkForUpdates": "Controleren op updates",
 		"update": "Bijwerken",
 		"updateTo": "Bijwerken naar {{version}}",
-		"usagePing": "Anoniem gebruiksaantal versturen",
 		"viewRelease": "Release bekijken",
 		"downloadUpdate": "Update downloaden",
 		"restartNow": "Nu herstarten",
@@ -41,9 +40,9 @@
 		"zoomOut": "Uitzoomen",
 		"toggleFullScreen": "Volledig scherm aan/uit",
 		"recordingStatus": "Opname: {{source}}",
-		"about": "Over OpenScreen",
+		"about": "Over Manzar",
 		"services": "Services",
-		"hide": "OpenScreen verbergen",
+		"hide": "Manzar verbergen",
 		"hideOthers": "Andere verbergen",
 		"unhide": "Alles tonen",
 		"saveDiagnostics": "Diagnostiek opslaan",
@@ -52,16 +51,13 @@
 		"closeNotification": "Melding sluiten"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} is beschikbaar. Je gebruikt {{currentVersion}}.",
-		"current": "OpenScreen is up-to-date ({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}} is gedownload. Herstart om de installatie af te ronden.",
+		"available": "Manzar {{latestVersion}} is beschikbaar. Je gebruikt {{currentVersion}}.",
+		"current": "Manzar is up-to-date ({{currentVersion}}).",
+		"readyToInstall": "Manzar {{latestVersion}} is gedownload. Herstart om de installatie af te ronden.",
 		"blockedRecording": "Rond je opname af voordat je de update installeert.",
-		"blockedLocation": "Verplaats OpenScreen naar je map Programma’s voordat je de update uitvoert.",
+		"blockedLocation": "Verplaats Manzar naar je map Programma’s voordat je de update uitvoert.",
 		"failed": "Kon niet controleren op updates.",
 		"downloadFailed": "Kon de update niet downloaden."
-	},
-	"usagePing": {
-		"notSaved": "OpenScreen kon deze keuze niet opslaan, dus die is ongewijzigd."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/s",

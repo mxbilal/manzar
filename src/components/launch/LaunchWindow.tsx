@@ -1418,14 +1418,6 @@ export function LaunchWindow({ isCompactHud = false }: { isCompactHud?: boolean 
 							onPointerEnd={handleHudDragPointerEnd}
 						/>
 
-						<HudDivider vertical={isVertical} />
-
-						<HudTrayLayoutButton
-							vertical={isVertical}
-							label={isVertical ? t("tooltips.useHorizontalTray") : t("tooltips.useVerticalTray")}
-							onClick={toggleTrayLayout}
-						/>
-
 						{/* No source button on Linux: `SelectSources` has no parameter
 					    naming a source, so nothing this picker returned could reach
 					    the capture. It raised a second portal dialog of its own —
@@ -1455,7 +1447,7 @@ export function LaunchWindow({ isCompactHud = false }: { isCompactHud?: boolean 
 						{/* System audio / mic / camera / cursor — each its own standalone
 					    transparent icon button (no shared group pill), matching the
 					    design exactly: rest color is muted gray, active/enabled color
-					    is the accent green. */}
+					    is marigold, on a faint tile. */}
 						<HudSystemAudioButton
 							enabled={systemAudioEnabled}
 							locked={controlsLocked}
@@ -1523,7 +1515,9 @@ export function LaunchWindow({ isCompactHud = false }: { isCompactHud?: boolean 
 							paused={paused}
 							saving={saving}
 							elapsedSeconds={elapsedSeconds}
+							vertical={isVertical}
 							label={recordLabel}
+							shortLabel={t("recording.short")}
 							savingLabel={t("recording.saving")}
 							onClick={handleRecordClick}
 						/>
@@ -1566,6 +1560,12 @@ export function LaunchWindow({ isCompactHud = false }: { isCompactHud?: boolean 
 									onClick={applyUpdate}
 								/>
 							)}
+
+							<HudTrayLayoutButton
+								vertical={isVertical}
+								label={isVertical ? t("tooltips.useHorizontalTray") : t("tooltips.useVerticalTray")}
+								onClick={toggleTrayLayout}
+							/>
 
 							<HudLanguageButton
 								buttonRef={languageTriggerRef}

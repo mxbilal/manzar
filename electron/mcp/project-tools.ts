@@ -75,14 +75,14 @@ export const PROJECT_TOOLS = [
 	{
 		name: SET_PROJECT_INFO_TOOL,
 		description:
-			"Rename the project: its title in OpenScreen's project list and in the editor's top bar, as renaming it there does. Changes nothing else.",
+			"Rename the project: its title in Manzar's project list and in the editor's top bar, as renaming it there does. Changes nothing else.",
 		inputSchema: setProjectInfoArgs,
 		destructive: false,
 	},
 	{
 		name: IMPORT_MEDIA_TOOL,
 		description:
-			"Add a video, audio or image file from disk to the project's media, as the editor's Import does. It does not place it on the timeline. An audio file is then played by a track you lay with addAudio. An image becomes a silent video of holdSec seconds showing the image, placed with insertClip like any footage (still: true in the result, with the picture's width and height); its transparent pixels become black, so a logo laid over the picture is an image annotation, which the editor adds and these tools do not, and an image larger than 3840x2160 is scaled down to fit. A video or an image becomes the project's footage when it has none yet (a project createProject made without a video): replaceTimeline then lays it out. Returns the new assetId and the file's durationSec, null when OpenScreen could not read it (the editor reads it again when it opens the project).",
+			"Add a video, audio or image file from disk to the project's media, as the editor's Import does. It does not place it on the timeline. An audio file is then played by a track you lay with addAudio. An image becomes a silent video of holdSec seconds showing the image, placed with insertClip like any footage (still: true in the result, with the picture's width and height); its transparent pixels become black, so a logo laid over the picture is an image annotation, which the editor adds and these tools do not, and an image larger than 3840x2160 is scaled down to fit. A video or an image becomes the project's footage when it has none yet (a project createProject made without a video): replaceTimeline then lays it out. Returns the new assetId and the file's durationSec, null when Manzar could not read it (the editor reads it again when it opens the project).",
 		inputSchema: importMediaArgs,
 		destructive: false,
 	},

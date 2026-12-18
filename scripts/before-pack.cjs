@@ -115,7 +115,7 @@ const MAC_REQUIRED = [
 		match: (name) => name === "whisper-stt-server",
 		what: "the whisper.cpp STT helper",
 		breaks: "transcription and captions fail with a developer error shown to end users",
-		fix: "Build it with:\n\n    npm run build:whisper-binaries\n\nor stage CI's with `bash scripts/stage-whisper-stt.sh darwin-<arch>`.",
+		fix: "Build it with:\n\n    npm run build:whisper-binaries.",
 	},
 	{
 		match: (name) => /^libggml.*\.dylib$/.test(name),
@@ -200,7 +200,7 @@ const LINUX_REQUIRED = [
 		match: (name) => name === "whisper-stt-server",
 		what: "the whisper.cpp STT helper",
 		breaks: "transcription and captions fail with a developer error shown to end users",
-		fix: "Build it with:\n\n    npm run build:whisper-binaries\n\nor stage CI's with `bash scripts/stage-whisper-stt.sh linux-x64`.",
+		fix: "Build it with:\n\n    npm run build:whisper-binaries",
 	},
 	{
 		match: (name) => /^libggml.*\.so(\.\d+)*$/.test(name),

@@ -163,7 +163,7 @@
 }
 .titlebar .iconBtn[aria-pressed="true"] {
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-text);
 }
 .titlebar .langSel {
 	display: inline-flex;
@@ -192,7 +192,7 @@
 	padding: 0 10px 0 8px;
 	border-radius: var(--r-md);
 	background: var(--accent-soft);
-	color: var(--accent);
+	color: var(--accent-text);
 	border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent);
 	transition: background var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
 	font: 500 var(--fs-app-sm)/1 var(--font-display);
@@ -409,6 +409,7 @@
 
 /* ─── preview empty state (no project / no asset) ───────────────── */
 .previewEmptyDrop {
+	container-type: size;
 	position: relative;
 	width: 100%;
 	height: 100%;
@@ -425,35 +426,127 @@
 	align-items: center;
 	justify-content: center;
 	gap: var(--sp-2);
-	border: 2px dashed var(--primary, #34B27B);
-	background: color-mix(in srgb, var(--primary, #34B27B) 10%, transparent);
+	border: 2px dashed var(--accent);
+	background: color-mix(in srgb, var(--accent) 10%, transparent);
 	border-radius: var(--r-sm);
 	pointer-events: none;
 }
 .previewEmptyDropIcon {
 	width: 40px;
 	height: 40px;
-	color: var(--primary, #34B27B);
+	color: var(--accent-text);
 }
 .previewEmptyDropLabel {
 	font-size: var(--fs-app);
 	font-weight: 600;
-	color: var(--primary, #34B27B);
+	color: var(--accent-text);
 }
 .previewEmptyInner {
 	display: flex;
-	flex-direction: column;
 	align-items: center;
-	gap: var(--sp-4);
+	justify-content: center;
+	gap: 40px;
 	padding: var(--sp-5);
-	text-align: center;
-	max-width: 28rem;
 }
-.previewEmptyLogo {
+.previewEmptyCopy {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 288px;
+}
+/* A small, true picture of the result, on the wallpaper a new recording gets. */
+.startPicture {
+	position: relative;
+	flex-shrink: 0;
+	width: 320px;
+	aspect-ratio: 16 / 10;
+	padding: 24px;
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.4);
+}
+.startWallpaper {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.startScreen {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #f3f4f5;
+	box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+}
+.startScreenBar {
+	display: flex;
+	gap: 4px;
+	padding: 8px;
+	background: #e6e7ea;
+}
+.startScreenBar i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #b9bdc4;
+}
+.startScreenBody {
+	display: flex;
+	flex: 1;
+}
+.startScreenSide,
+.startScreenMain {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+}
+.startScreenSide {
+	width: 64px;
+	border-inline-end: 1px solid #e0e2e5;
+}
+.startScreenMain {
+	flex: 1;
+}
+.startScreenSide i,
+.startScreenMain i,
+.startScreenMain b {
+	height: 4px;
+	border-radius: 2px;
+	background: #d0d2d7;
+}
+.startScreenMain b {
+	width: 56%;
+	height: 8px;
+	background: #3c414b;
+}
+.startScreenMain i:last-child {
+	width: 48%;
+}
+.startCamera {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
 	width: 64px;
 	height: 64px;
-	border-radius: var(--r-md);
-	opacity: 0.9;
+	border-radius: 50%;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+/* Narrow or short preview: the picture gives way, the actions never do. */
+@container (max-width: 700px) {
+	.startPicture {
+		display: none;
+	}
+}
+@container (max-height: 320px) {
+	.previewEmptyHint,
+	.previewEmptyDragHint {
+		display: none;
+	}
 }
 .previewEmptyHeading {
 	display: flex;
@@ -477,7 +570,6 @@
 	flex-direction: column;
 	gap: var(--sp-2);
 	width: 100%;
-	max-width: 18rem;
 }
 .previewEmptyPrimaryButton {
 	display: flex;
@@ -487,7 +579,7 @@
 	min-height: 40px;
 	padding: var(--sp-3) var(--sp-4);
 	border-radius: var(--r-md);
-	background: var(--primary, #34B27B);
+	background: var(--accent);
 	color: var(--accent-on);
 	border: none;
 	font-weight: 600;
@@ -1003,7 +1095,7 @@
 	display: inline-grid;
 	place-items: center;
 	width: 12px;
-	color: var(--brand);
+	color: var(--accent-text);
 }
 .presetActionLabel { font: 500 13px var(--font-body); color: var(--fg-2); }
 .presetActions {
@@ -1282,7 +1374,7 @@ textarea.control {
 }
 .bgAdd:hover:not(:disabled) {
 	border-color: var(--accent);
-	color: var(--accent);
+	color: var(--accent-text);
 }
 .bgThumb:hover { transform: translateY(-1px); }
 .bgThumb.isActive {
@@ -1576,7 +1668,7 @@ textarea.control {
 }
 /* The user's own turns carry the accent, so the conversation reads at a glance. */
 .msgBubble.msgBubbleUser { background: var(--accent-soft); }
-.msgBubble .msgAuthor { color: var(--accent); }
+.msgBubble .msgAuthor { color: var(--accent-text); }
 
 .chatInput {
 	padding: var(--sp-2) var(--sp-4) var(--sp-3);
@@ -1691,7 +1783,7 @@ textarea.control {
 	align-items: center;
 	justify-content: center;
 	background: var(--brand-soft);
-	color: var(--brand);
+	color: var(--accent-text);
 	border-radius: var(--r-sm);
 	font: 700 12px/1 var(--font-mono);
 	flex-shrink: 0;
@@ -1719,7 +1811,7 @@ textarea.control {
 	margin: 0 4px;
 	padding: 1px 6px;
 	background: transparent;
-	color: var(--brand);
+	color: var(--accent-text);
 	border-radius: var(--r-sm);
 	font: 500 11px/1.4 var(--font-mono);
 	vertical-align: middle;
@@ -1934,7 +2026,7 @@ textarea.control {
 	transition: color 0.12s ease, background 0.12s ease;
 }
 .timelineHead .vtBtn:hover { color: var(--fg); background: var(--surface); }
-.timelineHead .vtBtn.isOn { color: var(--accent); background: var(--accent-wash); }
+.timelineHead .vtBtn.isOn { color: var(--accent-text); background: var(--accent-wash); }
 .timelineHead .ratio {
 	display: inline-flex;
 	align-items: center;
@@ -1977,7 +2069,7 @@ textarea.control {
 	font-family: var(--font-mono);
 	font-size: 10.5px;
 	font-weight: 500;
-	color: var(--accent);
+	color: var(--accent-text);
 	background: var(--accent-soft);
 	border: 1px solid color-mix(in oklch, var(--accent) 24%, transparent);
 	border-radius: var(--r-xs);
@@ -2348,7 +2440,7 @@ textarea.control {
 }
 .statusPill.auth {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .statusPill.pat {
@@ -2593,7 +2685,7 @@ textarea.control {
 }
 
 .chatWelcomeIcon {
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 4px;
 }
 
@@ -2626,7 +2718,7 @@ textarea.control {
   color: var(--fg-2);
 }
 .chatWelcomeFeatures li + li { margin-top: 6px; }
-.chatWelcomeFeatures li::marker { color: var(--accent); }
+.chatWelcomeFeatures li::marker { color: var(--accent-text); }
 
 .chatWelcomeCta {
   display: inline-flex;

@@ -156,7 +156,7 @@ async function runExport(request: CliExportRequest): Promise<CliDoneResult> {
 	// computed here, mirroring the ExportDialog.
 	const outFps = format === "gif" ? gifFrameRate : mp4FrameRate;
 	// Speed-adjusted, not source seconds — see `outputFrameCount`. Counting raw duration
-	// is what made a 1.25x timeline stop the bar at 80% (OpenScreen#371).
+	// is what made a 1.25x timeline stop the bar at 80% (Manzar#371).
 	const totalFrames = outputFrameCount(clips, sceneDesc.speedRegions, outFps);
 	const exportStartedAt = Date.now();
 	const unsubscribeProgress = window.electronAPI.onNativeExportProgress?.((frames: number) => {

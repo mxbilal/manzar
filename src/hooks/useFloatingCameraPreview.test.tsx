@@ -56,8 +56,8 @@ describe("floating camera publisher", () => {
 		const { unmount } = renderHook(() => useFloatingCameraPreview(stream, true));
 		expect(configure).toHaveBeenLastCalledWith(true, true);
 		expect(send).toHaveBeenCalledOnce();
-		expect(send).toHaveBeenCalledWith("data:image/jpeg;base64,frame", 1280 / 720);
-		await act(() => vi.advanceTimersByTimeAsync(300));
+		expect(send).toHaveBeenCalledWith("data:image/jpeg;base64,frame");
+		await act(() => vi.advanceTimersByTimeAsync(99));
 		expect(send).toHaveBeenCalledTimes(4);
 		unmount();
 		await vi.advanceTimersByTimeAsync(500);
@@ -91,7 +91,7 @@ describe("floating camera publisher", () => {
 		await act(async () => {
 			delivered?.();
 		});
-		await act(() => vi.advanceTimersByTimeAsync(100));
+		await act(() => vi.advanceTimersByTimeAsync(33));
 		expect(send).toHaveBeenCalledTimes(2);
 	});
 

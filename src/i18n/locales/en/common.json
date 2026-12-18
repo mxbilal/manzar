@@ -12,7 +12,6 @@
 		"checkForUpdates": "Check for Updates",
 		"update": "Update",
 		"updateTo": "Update to {{version}}",
-		"usagePing": "Send Anonymous Usage Count",
 		"viewRelease": "View Release",
 		"downloadUpdate": "Download Update",
 		"restartNow": "Restart Now",
@@ -41,9 +40,9 @@
 		"zoomOut": "Zoom Out",
 		"toggleFullScreen": "Toggle Full Screen",
 		"recordingStatus": "Recording: {{source}}",
-		"about": "About OpenScreen",
+		"about": "About Manzar",
 		"services": "Services",
-		"hide": "Hide OpenScreen",
+		"hide": "Hide Manzar",
 		"hideOthers": "Hide Others",
 		"unhide": "Show All",
 		"saveDiagnostics": "Save Diagnostics",
@@ -52,16 +51,13 @@
 		"closeNotification": "Close notification"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} is available. You are using {{currentVersion}}.",
-		"current": "OpenScreen is up to date ({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}} has been downloaded. Restart to finish installing.",
+		"available": "Manzar {{latestVersion}} is available. You are using {{currentVersion}}.",
+		"current": "Manzar is up to date ({{currentVersion}}).",
+		"readyToInstall": "Manzar {{latestVersion}} has been downloaded. Restart to finish installing.",
 		"blockedRecording": "Finish your recording before installing the update.",
-		"blockedLocation": "Move OpenScreen to your Applications folder before updating.",
+		"blockedLocation": "Move Manzar to your Applications folder before updating.",
 		"failed": "Could not check for updates.",
 		"downloadFailed": "Could not download the update."
-	},
-	"usagePing": {
-		"notSaved": "OpenScreen could not save this choice, so it is unchanged."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/s",

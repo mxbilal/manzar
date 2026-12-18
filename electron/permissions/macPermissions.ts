@@ -1,5 +1,5 @@
 /**
- * The macOS privacy permissions OpenScreen uses, read and requested in one place.
+ * The macOS privacy permissions Manzar uses, read and requested in one place.
  *
  * Four permissions, and only one of them is required:
  *

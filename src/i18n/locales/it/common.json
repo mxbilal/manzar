@@ -12,7 +12,6 @@
 		"checkForUpdates": "Controlla aggiornamenti",
 		"update": "Aggiorna",
 		"updateTo": "Aggiorna alla versione {{version}}",
-		"usagePing": "Invia conteggio di utilizzo anonimo",
 		"viewRelease": "Visualizza versione",
 		"downloadUpdate": "Scarica aggiornamento",
 		"restartNow": "Riavvia ora",
@@ -41,9 +40,9 @@
 		"zoomOut": "Riduci",
 		"toggleFullScreen": "Attiva/disattiva schermo intero",
 		"recordingStatus": "Registrazione: {{source}}",
-		"about": "Info su OpenScreen",
+		"about": "Info su Manzar",
 		"services": "Servizi",
-		"hide": "Nascondi OpenScreen",
+		"hide": "Nascondi Manzar",
 		"hideOthers": "Nascondi gli altri",
 		"unhide": "Mostra tutto",
 		"saveDiagnostics": "Salva dati diagnostici",
@@ -52,16 +51,13 @@
 		"closeNotification": "Chiudi la notifica"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} è disponibile. Stai usando la versione {{currentVersion}}.",
-		"current": "OpenScreen è aggiornato ({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}} è stato scaricato. Riavvia per completare l'installazione.",
+		"available": "Manzar {{latestVersion}} è disponibile. Stai usando la versione {{currentVersion}}.",
+		"current": "Manzar è aggiornato ({{currentVersion}}).",
+		"readyToInstall": "Manzar {{latestVersion}} è stato scaricato. Riavvia per completare l'installazione.",
 		"blockedRecording": "Termina la registrazione prima di installare l'aggiornamento.",
-		"blockedLocation": "Sposta OpenScreen nella cartella Applicazioni prima di aggiornare.",
+		"blockedLocation": "Sposta Manzar nella cartella Applicazioni prima di aggiornare.",
 		"failed": "Impossibile controllare gli aggiornamenti.",
 		"downloadFailed": "Impossibile scaricare l'aggiornamento."
-	},
-	"usagePing": {
-		"notSaved": "OpenScreen non è riuscito a salvare questa scelta, che resta invariata."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} pixel/s",

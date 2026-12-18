@@ -3,7 +3,7 @@
 // `crates/compositor/src/regions.rs` asserts the SAME table against
 // `speed_segments_for_window`, which is what `walk_composited_timeline` iterates. Change one
 // side and the other goes red — which is the point: a silent divergence here is a progress
-// bar that lies, and it has already shipped once (OpenScreen#371, the "frozen at ~80%").
+// bar that lies, and it has already shipped once (Manzar#371, the "frozen at ~80%").
 
 import { describe, expect, it } from "vitest";
 import { clipOutputFrameCount, outputFrameCount } from "./outputFrameCount";

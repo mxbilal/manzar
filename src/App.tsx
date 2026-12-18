@@ -130,7 +130,7 @@ export default function App() {
 								fallback={
 									<div className="flex flex-col items-center justify-center gap-3 h-screen bg-[var(--bg)]">
 										<svg
-											className="animate-spin text-[var(--brand)]"
+											className="animate-spin text-[var(--accent-text)]"
 											xmlns="http://www.w3.org/2000/svg"
 											fill="none"
 											viewBox="0 0 24 24"
@@ -166,7 +166,7 @@ export default function App() {
 				return (
 					<div>
 						<div className="w-full h-full bg-background text-foreground">
-							<h1>Openscreen</h1>
+							<h1>Manzar</h1>
 						</div>
 					</div>
 				);

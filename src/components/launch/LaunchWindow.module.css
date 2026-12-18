@@ -46,8 +46,8 @@
 	pointer-events: auto;
 	display: flex;
 	border-radius: 17px;
-	border: 1px solid #242932;
-	background: #14171c;
+	border: 1px solid #2e323c;
+	background: #1b1e25;
 	box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.35);
 	backdrop-filter: blur(24px) saturate(140%);
 }
@@ -76,7 +76,7 @@
 .hudNotice {
 	border-radius: 15px;
 	border: 1px solid rgba(255, 255, 255, 0.1);
-	background: #1a1e25;
+	background: #20232b;
 	box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
@@ -286,7 +286,7 @@
 }
 
 .levelSegmentOn {
-	background: #10b981;
+	background: #f5a83b;
 }
 
 .cameraPreview {
@@ -375,17 +375,17 @@
 }
 
 .languageMenuItemActive {
-	background: rgba(16, 185, 129, 0.14);
+	background: rgba(245, 168, 59, 0.14);
 	color: #ffffff;
 }
 
-/* The popovers' own buttons: a mint ring for keyboard focus, like the bar's. Inset,
+/* The popovers' own buttons: a marigold ring for keyboard focus, like the bar's. Inset,
    so a scrolling panel's overflow cannot clip it. */
 .hudModalClose:focus-visible,
 .hudModalAboutAction:focus-visible,
 .languageMenuItem:focus-visible {
 	outline: none;
-	box-shadow: inset 0 0 0 2px rgba(16, 185, 129, 0.7);
+	box-shadow: inset 0 0 0 2px rgba(245, 168, 59, 0.7);
 }
 
 /* Device-picker popovers (microphone / camera) reuse the language menu's

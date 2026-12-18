@@ -225,10 +225,10 @@ describe("translating the captions", () => {
 
 describe("setVocabulary", () => {
 	it("stores the names Whisper is primed with, and getCurrentDocument reads them", () => {
-		const set = call(fixtureDocument(), "setVocabulary", { vocabulary: "  OpenScreen, Vulkan " });
-		expect(set.document?.project.vocabulary).toBe("OpenScreen, Vulkan");
+		const set = call(fixtureDocument(), "setVocabulary", { vocabulary: "  Manzar, Vulkan " });
+		expect(set.document?.project.vocabulary).toBe("Manzar, Vulkan");
 		const read = set.document && call(set.document, "getCurrentDocument").result;
-		expect(read?.vocabulary).toBe("OpenScreen, Vulkan");
+		expect(read?.vocabulary).toBe("Manzar, Vulkan");
 		expect(call(fixtureDocument(), "setVocabulary", { vocabulary: "x".repeat(601) }).ok).toBe(
 			false,
 		);

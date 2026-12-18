@@ -12,7 +12,6 @@
 		"checkForUpdates": "Проверить обновления",
 		"update": "Обновить",
 		"updateTo": "Обновить до {{version}}",
-		"usagePing": "Отправлять анонимный счётчик использования",
 		"viewRelease": "Открыть выпуск",
 		"downloadUpdate": "Загрузить обновление",
 		"restartNow": "Перезапустить",
@@ -41,9 +40,9 @@
 		"zoomOut": "Уменьшить",
 		"toggleFullScreen": "Полноэкранный режим",
 		"recordingStatus": "Запись: {{source}}",
-		"about": "О OpenScreen",
+		"about": "О Manzar",
 		"services": "Сервисы",
-		"hide": "Скрыть OpenScreen",
+		"hide": "Скрыть Manzar",
 		"hideOthers": "Скрыть остальные",
 		"unhide": "Показать все",
 		"saveDiagnostics": "Сохранить диагностику",
@@ -52,16 +51,13 @@
 		"closeNotification": "Закрыть уведомление"
 	},
 	"updates": {
-		"available": "Доступен OpenScreen {{latestVersion}}. Установлена версия {{currentVersion}}.",
-		"current": "Установлена последняя версия OpenScreen ({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}} загружен. Перезапустите, чтобы завершить установку.",
+		"available": "Доступен Manzar {{latestVersion}}. Установлена версия {{currentVersion}}.",
+		"current": "Установлена последняя версия Manzar ({{currentVersion}}).",
+		"readyToInstall": "Manzar {{latestVersion}} загружен. Перезапустите, чтобы завершить установку.",
 		"blockedRecording": "Завершите запись перед установкой обновления.",
-		"blockedLocation": "Переместите OpenScreen в папку «Программы» перед обновлением.",
+		"blockedLocation": "Переместите Manzar в папку «Программы» перед обновлением.",
 		"failed": "Не удалось проверить наличие обновлений.",
 		"downloadFailed": "Не удалось загрузить обновление."
-	},
-	"usagePing": {
-		"notSaved": "OpenScreen не удалось сохранить этот выбор, поэтому он не изменился."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} пикс/с",

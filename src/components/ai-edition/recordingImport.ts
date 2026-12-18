@@ -22,6 +22,7 @@ import {
 	PLACEHOLDER_DURATION_SEC,
 } from "@/lib/ai-edition/document/timeline";
 import type { AxcutDocument } from "@/lib/ai-edition/schema";
+import { patchEditorSettings } from "@/lib/ai-edition/store/editorSettings";
 import {
 	DOCUMENT_SAVES_WAIT_TIMEOUT_MS,
 	saveWithDeadline,
@@ -458,7 +459,12 @@ export async function importPendingRecording(
 				origin: "system",
 				reason: "Auto-imported recording",
 			});
-			const saved = await saveDocument(seeded, { history: false, protectLiveEdits: true });
+			// The camera lands in the video where its circle was left on the screen.
+			const anchor = result.session?.webcamVideoPath
+				? await api.getCameraPreviewAnchor?.()
+				: undefined;
+			const placed = anchor ? patchEditorSettings(seeded, { webcamAnchor: anchor }) : seeded;
+			const saved = await saveDocument(placed, { history: false, protectLiveEdits: true });
 			// A save superseded by an edit or project switch also returns false.
 			if (!saved && useProjectStore.getState().document === doc) {
 				throw new Error("Failed to save the recording timeline");

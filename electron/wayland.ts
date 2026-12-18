@@ -30,7 +30,7 @@ export function configureWaylandSupport(commandLine: CommandLine, env: Env): voi
 	}
 	/*
 	 * Chromium's unscaled Wayland size limits can clip the HUD with GTK text scaling.
-	 * Electron 46 alpha has the fix; OpenScreen adoption may take 3–4 months (Nov 2026).
+	 * Electron 46 alpha has the fix; Manzar adoption may take 3–4 months (Nov 2026).
 	 * TODO: Once we ship the fix for crbug.com/566940916, verify on Hyprland and remove.
 	 */
 	if (

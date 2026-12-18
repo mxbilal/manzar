@@ -138,7 +138,7 @@ describe("CliRecordRunner", () => {
 			return recorder.setWebcamDeviceId.mock.calls[0]?.[0];
 		};
 
-		it("records the camera the user picked in OpenScreen, not the first one listed", async () => {
+		it("records the camera the user picked in Manzar, not the first one listed", async () => {
 			expect(await runWith({ camDeviceId: "cam-streamcam", camDeviceName: null })).toBe(
 				"cam-streamcam",
 			);

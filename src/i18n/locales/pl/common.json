@@ -12,7 +12,6 @@
 		"checkForUpdates": "Sprawdź aktualizacje",
 		"update": "Aktualizuj",
 		"updateTo": "Zaktualizuj do {{version}}",
-		"usagePing": "Wyślij anonimową liczbę użyć",
 		"viewRelease": "Zobacz wydanie",
 		"downloadUpdate": "Pobierz aktualizację",
 		"restartNow": "Uruchom ponownie teraz",
@@ -41,9 +40,9 @@
 		"zoomOut": "Pomniejsz",
 		"toggleFullScreen": "Przełącz pełny ekran",
 		"recordingStatus": "Nagrywanie: {{source}}",
-		"about": "O programie OpenScreen",
+		"about": "O programie Manzar",
 		"services": "Usługi",
-		"hide": "Ukryj OpenScreen",
+		"hide": "Ukryj Manzar",
 		"hideOthers": "Ukryj inne",
 		"unhide": "Pokaż wszystko",
 		"saveDiagnostics": "Zapisz diagnostykę",
@@ -52,16 +51,13 @@
 		"closeNotification": "Zamknij powiadomienie"
 	},
 	"updates": {
-		"available": "Dostępna jest wersja OpenScreen {{latestVersion}}. Używasz wersji {{currentVersion}}.",
-		"current": "OpenScreen jest aktualny ({{currentVersion}}).",
-		"readyToInstall": "Pobrano OpenScreen {{latestVersion}}. Uruchom ponownie, aby dokończyć instalację.",
+		"available": "Dostępna jest wersja Manzar {{latestVersion}}. Używasz wersji {{currentVersion}}.",
+		"current": "Manzar jest aktualny ({{currentVersion}}).",
+		"readyToInstall": "Pobrano Manzar {{latestVersion}}. Uruchom ponownie, aby dokończyć instalację.",
 		"blockedRecording": "Zakończ nagrywanie przed instalacją aktualizacji.",
-		"blockedLocation": "Przenieś OpenScreen do folderu Aplikacje przed aktualizacją.",
+		"blockedLocation": "Przenieś Manzar do folderu Aplikacje przed aktualizacją.",
 		"failed": "Nie udało się sprawdzić aktualizacji.",
 		"downloadFailed": "Nie udało się pobrać aktualizacji."
-	},
-	"usagePing": {
-		"notSaved": "OpenScreen nie mógł zapisać tego wyboru, więc pozostaje bez zmian."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/s",

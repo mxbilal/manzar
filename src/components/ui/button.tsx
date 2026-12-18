@@ -15,7 +15,7 @@ const buttonVariants = cva(
 					"border border-[var(--border)] bg-[var(--surface)] shadow-sm hover:bg-[var(--surface-2)] hover:text-[var(--fg)]",
 				secondary: "bg-[var(--surface-2)] text-[var(--fg)] shadow-sm hover:bg-[var(--surface-3)]",
 				ghost: "hover:bg-[var(--surface-2)] hover:text-[var(--fg)]",
-				link: "text-[var(--accent)] underline-offset-4 hover:underline",
+				link: "text-[var(--accent-text)] underline-offset-4 hover:underline",
 			},
 			size: {
 				default: "h-9 px-4 py-2",

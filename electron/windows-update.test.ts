@@ -30,7 +30,7 @@ describe("installWindowsUpdate", () => {
 	beforeEach(async () => {
 		vi.resetModules();
 		vi.clearAllMocks();
-		vi.stubGlobal("process", { ...process, resourcesPath: "C:\\OpenScreen\\resources" });
+		vi.stubGlobal("process", { ...process, resourcesPath: "C:\\Manzar\\resources" });
 		({ installWindowsUpdate, isWindowsUpdatePending, assertWindowsUpdateIdle } = await import(
 			"./windows-update"
 		));

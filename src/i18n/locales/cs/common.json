@@ -12,7 +12,6 @@
 		"checkForUpdates": "Zkontrolovat aktualizace",
 		"update": "Aktualizovat",
 		"updateTo": "Aktualizovat na {{version}}",
-		"usagePing": "Odesílat anonymní počet použití",
 		"viewRelease": "Zobrazit vydání",
 		"downloadUpdate": "Stáhnout aktualizaci",
 		"restartNow": "Restartovat nyní",
@@ -41,9 +40,9 @@
 		"zoomOut": "Oddálit",
 		"toggleFullScreen": "Přepnout celou obrazovku",
 		"recordingStatus": "Nahrávání: {{source}}",
-		"about": "O aplikaci OpenScreen",
+		"about": "O aplikaci Manzar",
 		"services": "Služby",
-		"hide": "Skrýt OpenScreen",
+		"hide": "Skrýt Manzar",
 		"hideOthers": "Skrýt ostatní",
 		"unhide": "Zobrazit vše",
 		"saveDiagnostics": "Uložit diagnostiku",
@@ -52,16 +51,13 @@
 		"closeNotification": "Zavřít oznámení"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} je k dispozici. Používáte verzi {{currentVersion}}.",
-		"current": "OpenScreen je aktuální ({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}} byl stažen. Restartujte aplikaci pro dokončení instalace.",
+		"available": "Manzar {{latestVersion}} je k dispozici. Používáte verzi {{currentVersion}}.",
+		"current": "Manzar je aktuální ({{currentVersion}}).",
+		"readyToInstall": "Manzar {{latestVersion}} byl stažen. Restartujte aplikaci pro dokončení instalace.",
 		"blockedRecording": "Před instalací aktualizace dokončete nahrávání.",
-		"blockedLocation": "Před aktualizací přesuňte OpenScreen do složky Aplikace.",
+		"blockedLocation": "Před aktualizací přesuňte Manzar do složky Aplikace.",
 		"failed": "Nepodařilo se zkontrolovat aktualizace.",
 		"downloadFailed": "Nepodařilo se stáhnout aktualizaci."
-	},
-	"usagePing": {
-		"notSaved": "OpenScreen tuto volbu nemohl uložit, takže zůstává beze změny."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/s",

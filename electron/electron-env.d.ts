@@ -66,8 +66,10 @@ interface Window {
 		restoreCameraPreviewCapture?: (token: number) => Promise<void>;
 		onCameraPreviewAvailability?: (callback: (available: boolean) => void) => () => void;
 		configureCameraPreview?: (enabled: boolean, visible: boolean) => Promise<void>;
-		sendCameraPreviewFrame?: (jpeg: string, aspectRatio: number) => Promise<void>;
+		sendCameraPreviewFrame?: (jpeg: string) => Promise<void>;
 		resizeCameraPreview?: (width: number) => Promise<void>;
+		dragCameraPreview?: (phase: "start" | "move" | "end") => Promise<void>;
+		getCameraPreviewAnchor?: () => Promise<import("../src/lib/projectDefaults").WebcamAnchor>;
 		hideCameraPreview?: () => Promise<void>;
 		onCameraPreviewFrame?: (callback: (jpeg: string) => void) => () => void;
 		onCameraPreviewHidden?: (callback: () => void) => () => void;
