@@ -461,7 +461,11 @@ export async function importPendingRecording(
 			});
 			// The camera lands in the video where its circle was left on the screen.
 			const anchor = result.session?.webcamVideoPath
-				? await api.getCameraPreviewAnchor?.()
+				? await api.getCameraPreviewAnchor?.().catch((error: unknown) => {
+						// Only a position: the default corner beats losing the import.
+						console.warn("[recording] could not read the camera circle's corner:", error);
+						return undefined;
+					})
 				: undefined;
 			const placed = anchor ? patchEditorSettings(seeded, { webcamAnchor: anchor }) : seeded;
 			const saved = await saveDocument(placed, { history: false, protectLiveEdits: true });

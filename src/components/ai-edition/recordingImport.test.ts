@@ -7,6 +7,7 @@ import {
 	replaceTimeline as replaceTimelineOp,
 } from "@/lib/ai-edition/document/timeline";
 import { type AxcutDocument, createEmptyDocument } from "@/lib/ai-edition/schema";
+import { getEditorSettings } from "@/lib/ai-edition/store/editorSettings";
 import { useProjectStore } from "@/lib/ai-edition/store/projectStore";
 import { undo } from "@/lib/ai-edition/store/undo";
 import { clearHistory, past } from "@/lib/ai-edition/store/undoStack";
@@ -266,6 +267,32 @@ describe("what the recording import leaves on the undo stack", () => {
 			status: "failed",
 			message: expect.stringContaining("disk full"),
 		});
+	});
+
+	it.each([
+		{ name: "where its circle was left", anchor: async () => "top-left", expected: "top-left" },
+		{
+			name: "in the default corner when the circle's cannot be read",
+			anchor: async () => Promise.reject(new Error("gone")),
+			expected: "bottom-right",
+		},
+	])("puts the camera $name", async ({ anchor, expected }) => {
+		vi.spyOn(console, "warn").mockImplementation(() => undefined);
+		const api = stubElectronApi(SCREEN_PATH);
+		const session = normalizeRecordingSession({
+			screenVideoPath: SCREEN_PATH,
+			webcamVideoPath: "/recordings/recording-1-webcam.webm",
+			createdAt: 0,
+		});
+		api.getCurrentRecordingSession.mockResolvedValue({ success: true, session } as never);
+		Object.assign(api, { getCameraPreviewAnchor: vi.fn(anchor) });
+
+		await expect(importPendingRecording()).resolves.toBe(true);
+
+		const settings = getEditorSettings(useProjectStore.getState().document);
+		expect(settings.webcamAnchor).toBe(expected);
+		expect(settings).toMatchObject({ webcamMaskShape: "square", webcamRoundness: 1 });
+		expect(past).toHaveLength(0);
 	});
 
 	it("leaves it empty: the user has not edited anything yet", async () => {
