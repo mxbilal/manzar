@@ -1,11 +1,9 @@
 name: Build apps
 
 # Builds the Mac and Windows apps from the same source. Run it by hand from the Actions tab to
-# get installers as downloads, or push a tag such as v0.1.0 to also prepare a draft release.
+# get installers as downloads, then run "Draft release" with this run's number to prepare a release.
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
 
 permissions:
   contents: read
@@ -146,26 +144,3 @@ jobs:
             release/**/Manzar.Setup.*.exe.blockmap
             release/**/latest.yml
           if-no-files-found: error
-
-  release:
-    name: Draft release
-    if: github.ref_type == 'tag'
-    needs: [mac, windows]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-      - name: Check the tag matches the app's version
-        run: |
-          test "${GITHUB_REF_NAME}" = "v$(node -p "require('./package.json').version")" \
-            || { echo "::error::the tag and the version in package.json differ"; exit 1; }
-      - uses: actions/download-artifact@v8
-        with:
-          path: artifacts
-      - name: Create the draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mapfile -t FILES < <(find artifacts -type f)
-          gh release create "$GITHUB_REF_NAME" "${FILES[@]}" --draft --generate-notes --title "Manzar ${GITHUB_REF_NAME#v}"
