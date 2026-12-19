@@ -1,0 +1,36 @@
+# Turns a finished "Build apps" run into a draft release. Nobody sees a draft until it is published
+# by hand on the Releases page.
+name: Draft release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The number of the finished "Build apps" run
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: artifacts
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          SHA="$(gh run view "$RUN_ID" --json headSha --jq .headSha)"
+          mapfile -t FILES < <(find artifacts -type f)
+          test "${#FILES[@]}" -ge 3 || { echo "::error::expected the Mac and Windows installers"; exit 1; }
+          gh release create "v${VERSION}" "${FILES[@]}" --draft --target "$SHA" \
+            --title "Manzar ${VERSION}" --notes-file docs/release-notes.md
