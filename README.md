@@ -23,9 +23,8 @@ computer.
 
 ## Install
 
-Manzar is new, and there is no finished release yet. Test builds for both systems come from the
-[Build apps](https://github.com/mxbilal/manzar/actions/workflows/build.yml) workflow: open the newest
-green run and download the file for your computer. You need to be signed in to GitHub.
+**[Download Manzar](https://github.com/mxbilal/manzar/releases/latest)** and pick the file for your computer:
+`Apple-Silicon` for a Mac with an M1 chip or newer, `Intel` for an older Mac, or the `.exe` for Windows.
 
 **Mac** (macOS 13 or later). Open the `.dmg` and drag Manzar to Applications. The app is not yet
 signed with an Apple certificate, so macOS stops it the first time: open **System Settings → Privacy &
