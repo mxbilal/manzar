@@ -1,5 +1,9 @@
 # Turns a finished "Build apps" run into a draft release. Nobody sees a draft until it is published
 # by hand on the Releases page.
+#
+# Tag the commit that was built first: GitHub does not let this job create a tag on a commit whose
+# workflow files differ from main.
+#   git tag v1.2.3 <commit> && git push origin v1.2.3
 name: Draft release
 
 on:
@@ -32,5 +36,7 @@ jobs:
           SHA="$(gh run view "$RUN_ID" --json headSha --jq .headSha)"
           mapfile -t FILES < <(find artifacts -type f)
           test "${#FILES[@]}" -ge 3 || { echo "::error::expected the Mac and Windows installers"; exit 1; }
-          gh release create "v${VERSION}" "${FILES[@]}" --draft --target "$SHA" \
+          TAGGED="$(gh api "repos/${GITHUB_REPOSITORY}/commits/v${VERSION}" --jq .sha)"
+          test "$TAGGED" = "$SHA" || { echo "::error::tag v${VERSION} on the commit that was built: ${SHA}"; exit 1; }
+          gh release create "v${VERSION}" "${FILES[@]}" --draft --verify-tag \
             --title "Manzar ${VERSION}" --notes-file docs/release-notes.md
