@@ -2,7 +2,7 @@ name: Checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, "fixes-*"]
   pull_request:
 
 permissions:
@@ -24,3 +24,10 @@ jobs:
       - run: npx tsc -p tsconfig.test.json --noEmit
       - run: npm run i18n:check
       - run: npm run test
+
+  mac-recorder:
+    name: Mac recorder tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path electron/native/screencapturekit
