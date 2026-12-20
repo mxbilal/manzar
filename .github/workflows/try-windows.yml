@@ -8,8 +8,6 @@ on:
       run_id:
         description: The number of the finished "Build apps" run
         required: true
-  push:
-    branches: [fixes-0.1.1]
 
 permissions:
   contents: read
@@ -17,9 +15,14 @@ permissions:
 
 jobs:
   try:
-    name: Install, record, export
+    name: Microphone at ${{ matrix.rate }} Hz
     runs-on: windows-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # What many microphones run at, and the two that once came out chopped.
+        rate: [48000, 44100, 192000]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -46,7 +49,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: manzar-windows
-          run-id: ${{ inputs.run_id || '50341045491' }}
+          run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
           path: installer
       - name: Install
@@ -55,9 +58,11 @@ jobs:
           $setup = Get-ChildItem installer -Recurse -Filter "Manzar.Setup.*.exe" | Select-Object -First 1
           Start-Process $setup.FullName -ArgumentList "/S", "/D=C:\Manzar" -Wait
           (Get-Item C:\Manzar\Manzar.exe).VersionInfo | Format-List ProductName, ProductVersion
+      - run: ./scripts/set-windows-mic-rate.ps1 -Rate ${{ matrix.rate }}
+        shell: powershell
       - run: node scripts/check-installed-windows.mjs C:\Manzar results
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: windows-results
+          name: windows-results-${{ matrix.rate }}
           path: results

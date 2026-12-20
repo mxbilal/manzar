@@ -4,6 +4,9 @@
  *
  *   node scripts/check-installed-windows.mjs <folder Manzar is installed in> <folder for results>
  *
+ * The computer's own sound is recorded but not judged: the virtual cable hides it from every
+ * recorder, so listen to that on a real PC.
+ *
  * Needs a sound device whose output comes back as its microphone, such as the virtual cable the
  * "Try the Windows app" workflow sets up, and @playwright/test.
  */
@@ -113,7 +116,7 @@ function checkVideo(name, file, { sound }) {
 	check(levels.length > 200 && quiet <= 2, `${name}: the sound has no holes`);
 }
 
-async function recordFromCommandLine(name, flags) {
+async function recordFromCommandLine(name, flags, { sound }) {
 	const userData = fs.mkdtempSync(path.join(os.tmpdir(), "manzar-cli-"));
 	const project = path.join(outDir, `${name}.openscreen`);
 	const video = path.join(outDir, `${name}.mp4`);
@@ -140,7 +143,7 @@ async function recordFromCommandLine(name, flags) {
 	);
 	check(exported.code === 0, `${name}: exported`);
 	if (exported.code !== 0) console.log(exported.output.slice(-3000));
-	checkVideo(name, video, { sound: true });
+	checkVideo(name, video, { sound });
 }
 
 async function recordFromTheWindow() {
@@ -200,9 +203,9 @@ async function recordFromTheWindow() {
 
 const stopTone = playTone();
 await new Promise((resolve) => setTimeout(resolve, 3000));
-await recordFromCommandLine("system-sound", ["--system-audio"]);
-await recordFromCommandLine("microphone", ["--mic"]);
-await recordFromCommandLine("both", ["--mic", "--system-audio"]);
+await recordFromCommandLine("system-sound", ["--system-audio"], { sound: false });
+await recordFromCommandLine("microphone", ["--mic"], { sound: true });
+await recordFromCommandLine("both", ["--mic", "--system-audio"], { sound: true });
 stopTone();
 await recordFromTheWindow();
 
