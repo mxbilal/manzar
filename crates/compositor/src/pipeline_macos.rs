@@ -1310,7 +1310,8 @@ fn run_multi_inner(
     }
     // Un PCM par clip, assemblé après la marche vidéo : c'est elle qui dit combien de
     // frames chaque clip a réellement produit, donc combien d'audio lui revient.
-    let mut audio_jobs: ClipAudioJobs<Option<PlanarPcm>> = ClipAudioJobs::new(clips.len());
+    let mut audio_jobs: ClipAudioJobs<Option<PlanarPcm>> =
+        ClipAudioJobs::with_control(clips.len(), control.clone());
     let mut clip_frame_counts: Vec<u64> = vec![0; clips.len()];
 
     let opkt = unsafe { crate::ffi::av_packet_alloc() };
@@ -1344,6 +1345,30 @@ fn run_multi_inner(
             &scene,
             &mut screen_decs,
             &mut webcam_decs,
+            &mut |clip_index, source_end_sec, speed_segments| {
+                control.check()?;
+                let clip = &clips[clip_index];
+                if clip.has_audio && !speed_segments.is_empty() {
+                    // Décodage et étirement audio lancés dès le début du clip pour recouvrir
+                    // tout son rendu vidéo, y compris sur un export mono-clip.
+                    let path = clip.screen.clone();
+                    let source_start_sec = clip.source_start_sec;
+                    let segments = speed_segments.to_vec();
+                    let audio_control = control.clone();
+                    audio_jobs.spawn(clip_index, move || {
+                        decode_and_stretch_clip_audio(
+                            clip_index,
+                            &path,
+                            source_start_sec,
+                            source_end_sec,
+                            &segments,
+                            out_fps as f64,
+                            &audio_control,
+                        )
+                    });
+                }
+                Ok(())
+            },
             &mut |n| {
                 control.check()?;
                 enc.send_composited(comp, out_w, out_h, n as i64)?;
@@ -1357,42 +1382,23 @@ fn run_multi_inner(
                 }
                 Ok(())
             },
-            &mut |clip_index, source_end_sec, frames_in_clip, speed_segments| {
+            &mut |clip_index, _source_end_sec, frames_in_clip, _speed_segments| {
                 clip_frame_counts[clip_index] = frames_in_clip;
-                let clip = &clips[clip_index];
-                if clip.has_audio && frames_in_clip > 0 {
-                    // L'audio d'un clip ne dépend que de ce clip : le décoder et l'étirer ici,
-                    // sur le thread de rendu, immobilisait la barre d'export pour toute sa
-                    // durée — rien n'appelle `progress()` entre deux clips. Le travail part
-                    // sur un thread et se recouvre avec la composition du clip suivant ; les
-                    // résultats sont récupérés après le parcours, rangés par index de clip.
-                    let path = clip.screen.clone();
-                    let source_start_sec = clip.source_start_sec;
-                    let segments = speed_segments.to_vec();
-                    audio_jobs.spawn(clip_index, move || {
-                        decode_and_stretch_clip_audio(
-                            clip_index,
-                            &path,
-                            source_start_sec,
-                            source_end_sec,
-                            &segments,
-                            out_fps as f64,
-                        )
-                    });
-                }
                 Ok(())
             },
         )?
     };
 
     // Flush : un null frame à l'encodeur finalise son bitstream.
-    let _finalize = crate::export_probe::scope(crate::export_probe::Stage::Finalize);
     unsafe {
-        crate::ffi::averr(
-            crate::ffi::avcodec_send_frame(ectx, ptr::null_mut()),
-            "send_frame_flush",
-        )?;
-        drain_encoder(ectx, octx, ostream, opkt)?;
+        {
+            let _p = crate::export_probe::scope(crate::export_probe::Stage::Finalize);
+            crate::ffi::averr(
+                crate::ffi::avcodec_send_frame(ectx, ptr::null_mut()),
+                "send_frame_flush",
+            )?;
+            drain_encoder(ectx, octx, ostream, opkt)?;
+        }
 
         // Le plan part des frames RÉELLEMENT produites par clip, pas des durées demandées :
         // un clip raccourci (source plus courte que sa borne) doit voir son audio raccourci
@@ -1401,35 +1407,43 @@ fn run_multi_inner(
         // avant d'en collecter un, donc il en reste au plus quatre à attendre ici — bornés
         // par le plus lent, pas par leur somme ; les autres se sont recouverts avec
         // l'encodage vidéo.
-        let clip_pcm: Vec<Option<PlanarPcm>> = audio_jobs
-            .into_results()
-            .into_iter()
-            .map(|slot| slot.flatten())
-            .collect();
+        let clip_pcm: Vec<Option<PlanarPcm>> = {
+            let _p = crate::export_probe::scope(crate::export_probe::Stage::AudioWait);
+            audio_jobs
+                .into_results()
+                .into_iter()
+                .map(|slot| slot.flatten())
+                .collect()
+        };
 
         let declared_audio: Vec<bool> = clips.iter().map(|clip| clip.has_audio).collect();
         let plan = build_audio_concat_plan(&clip_frame_counts, &declared_audio, out_fps as f64);
-        audio_encoder.encode(
-            &finish_audio(
-                mix_click_hits(
-                    mix_external_tracks(assemble_owned_pcm(clip_pcm, &plan), &audio_tracks),
-                    &click_sound,
+        {
+            let _p = crate::export_probe::scope(crate::export_probe::Stage::AudioFinish);
+            audio_encoder.encode(
+                &finish_audio(
+                    mix_click_hits(
+                        mix_external_tracks(assemble_owned_pcm(clip_pcm, &plan), &audio_tracks),
+                        &click_sound,
+                    ),
+                    audio_settings,
                 ),
-                audio_settings,
-            ),
-            octx,
-        )?;
+                octx,
+            )?;
+        }
 
-        crate::ffi::averr(
-            crate::ffi::av_write_trailer(octx),
-            "write_trailer",
-        )?;
+        {
+            let _p = crate::export_probe::scope(crate::export_probe::Stage::MuxTrailer);
+            crate::ffi::averr(
+                crate::ffi::av_write_trailer(octx),
+                "write_trailer",
+            )?;
+        }
         // Fichier fermé et contexte libéré par `_output` en fin de portée, avant que
         // `with_validated_mp4_output` ne renomme le MP4.
     }
 
     let wall_s = t0.elapsed().as_secs_f64();
-    drop(_finalize);
     crate::export_probe::report(wall_s, frames);
     Ok(Stats {
         frames,
