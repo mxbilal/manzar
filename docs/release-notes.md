@@ -1,9 +1,16 @@
-The first version of Manzar, a free screen recorder with a live camera circle.
+Fixes for sound and export.
+
+## What's new
+
+- **Windows:** sound no longer comes out chopped on microphones and audio interfaces that run at a different rate, such as 192 kHz.
+- **Windows:** if a microphone or the computer's sound stops part way through, Manzar now tells you when the recording is saved. Before, you only found out when you played it back.
+- **Mac:** closes tiny gaps in sound from 44.1 kHz microphones.
+- **Export:** sound is prepared while the picture renders, and cancelling an export now stops all of its work.
 
 ## Download
 
-- **Mac with an Apple chip (M1 or newer):** `Manzar-Mac-Apple-Silicon-0.1.0.dmg`
-- **Mac with an Intel chip:** `Manzar-Mac-Intel-0.1.0.dmg`
+- **Mac with an Apple chip (M1 or newer):** the `Apple-Silicon` file
+- **Mac with an Intel chip:** the `Intel` file
 - **Windows 10 or 11:** the `.exe` file
 
 ## Opening it the first time
@@ -15,6 +22,6 @@ Manzar is not signed with a paid certificate yet, so your computer warns you onc
 
 ## Good to know
 
-- It is an early version. The Windows app is built and checked automatically, but has had little real use: please [report problems](https://github.com/mxbilal/manzar/issues).
+- It is an early version. Please [report problems](https://github.com/mxbilal/manzar/issues).
 - No account, no watermark, no usage tracking.
-- Built on [OpenScreen](https://github.com/getopenscreen/openscreen) 2.5.0 (MIT).
+- Built on [OpenScreen](https://github.com/getopenscreen/openscreen) (MIT). The sound fixes come from its contributors Etienne Lescot and Nick San George.

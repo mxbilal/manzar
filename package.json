@@ -1,7 +1,7 @@
 {
 	"name": "manzar",
 	"private": true,
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Free screen recorder for Mac and Windows with your camera in a circle in the corner",
 	"homepage": "https://github.com/mxbilal/manzar",
 	"license": "MIT",
