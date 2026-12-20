@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # What many microphones run at, and the two that once came out chopped.
+        # What most microphones run at, and two rates that are harder to get right.
         rate: [48000, 44100, 192000]
     steps:
       - uses: actions/checkout@v7

@@ -2,7 +2,7 @@ Fixes for sound and export.
 
 ## What's new
 
-- **Windows:** sound no longer comes out chopped on microphones and audio interfaces that run at a different rate, such as 192 kHz.
+- **Windows:** fixes a timing fault that could chop the sound of some microphones and audio interfaces, mostly ones that run at a different rate, such as 192 kHz.
 - **Windows:** if a microphone or the computer's sound stops part way through, Manzar now tells you when the recording is saved. Before, you only found out when you played it back.
 - **Mac:** closes tiny gaps in sound from 44.1 kHz microphones.
 - **Export:** sound is prepared while the picture renders, and cancelling an export now stops all of its work.
@@ -22,6 +22,6 @@ Manzar is not signed with a paid certificate yet, so your computer warns you onc
 
 ## Good to know
 
-- It is an early version. Please [report problems](https://github.com/mxbilal/manzar/issues).
+- It is an early version. The Windows app is tested on clean Windows machines in the cloud, not yet on many real PCs. Please [report problems](https://github.com/mxbilal/manzar/issues).
 - No account, no watermark, no usage tracking.
 - Built on [OpenScreen](https://github.com/getopenscreen/openscreen) (MIT). The sound fixes come from its contributors Etienne Lescot and Nick San George.
