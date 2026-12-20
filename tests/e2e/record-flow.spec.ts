@@ -18,10 +18,13 @@ test.skip(
 
 test("the circle's corner reaches the editor, and the circle is not in the screen video", async () => {
 	const userData = fs.mkdtempSync(path.join(os.tmpdir(), "manzar-e2e-record-"));
+	// Set MANZAR_APP to an installed app's program to test that instead of the local build.
+	const installed = process.env.MANZAR_APP;
 	const app = await electron.launch({
 		cwd: ROOT,
+		executablePath: installed,
 		args: [
-			ROOT,
+			...(installed ? [] : [ROOT]),
 			"--lang=en-US",
 			"--use-fake-device-for-media-stream",
 			"--use-fake-ui-for-media-stream",

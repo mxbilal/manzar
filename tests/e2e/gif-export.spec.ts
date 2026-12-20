@@ -9,14 +9,17 @@ import { _electron as electron, expect, test } from "@playwright/test";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "../..");
 const MAIN_JS = path.join(ROOT, "dist-electron/main.js");
+/** Set MANZAR_APP to an installed app's program to test that instead of the local build. */
+const APP = process.env.MANZAR_APP;
 const TEST_VIDEO = path.join(__dirname, "../fixtures/sample.webm");
 
 type ElectronApplication = Awaited<ReturnType<typeof electron.launch>>;
 
 async function launchApp(userDataDir: string, tmpDir: string) {
 	const app = await electron.launch({
+		executablePath: APP,
 		args: [
-			MAIN_JS,
+			...(APP ? [] : [MAIN_JS]),
 			// Required in CI sandbox environments (GitHub Actions, Docker, etc.)
 			"--no-sandbox",
 			// Force software WebGL in headless CI to avoid GPU framebuffer errors.

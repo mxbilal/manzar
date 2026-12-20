@@ -194,7 +194,7 @@ async function recordFromTheWindow() {
 	} catch (error) {
 		check(false, `window: ${error.message}`);
 		for (const [i, page] of app.windows().entries())
-			await page.screenshot({ path: path.join(outDir, `stuck-${i}.png`) }).catch(() => {});
+			await page.screenshot({ path: path.join(outDir, `stuck-${i}.png`) }).catch(() => undefined);
 	} finally {
 		const child = app.process();
 		await Promise.race([app.close(), new Promise((resolve) => setTimeout(resolve, 10_000))]);
