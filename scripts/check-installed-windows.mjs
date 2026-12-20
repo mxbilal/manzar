@@ -48,13 +48,13 @@ function runApp(args, timeoutMs) {
 /** Plays a steady tone until the returned function is called. */
 function playTone() {
 	const tone = path.join(os.tmpdir(), "manzar-tone.wav");
-	ffmpeg(
+	const made = ffmpeg(
 		"-v",
 		"error",
 		"-f",
 		"lavfi",
 		"-i",
-		"sine=frequency=440:duration=10",
+		"sine=frequency=440:duration=120",
 		"-ac",
 		"2",
 		"-ar",
@@ -62,15 +62,11 @@ function playTone() {
 		"-y",
 		tone,
 	);
-	const player = spawn(
-		"powershell.exe",
-		[
-			"-NoProfile",
-			"-Command",
-			`$p = New-Object System.Media.SoundPlayer '${tone.replaceAll("'", "''")}'; $p.PlayLooping(); Start-Sleep 600`,
-		],
-		{ windowsHide: true },
-	);
+	check(made.status === 0, "test tone made");
+	const script = `while ($true) { (New-Object System.Media.SoundPlayer '${tone.replaceAll("'", "''")}').PlaySync() }`;
+	const player = spawn("powershell.exe", ["-NoProfile", "-Command", script], { windowsHide: true });
+	player.stdout.on("data", (data) => console.log(`player: ${data}`));
+	player.stderr.on("data", (data) => console.log(`player: ${data}`));
 	return () => player.kill();
 }
 

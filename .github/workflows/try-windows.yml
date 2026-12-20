@@ -30,6 +30,19 @@ jobs:
       - run: npm run fetch:ffmpeg
       # A virtual sound cable: what the computer plays comes back as its microphone.
       - uses: LABSN/sound-ci-helpers@8d23f568d34e481a2ce2bc94445795476d29b53a
+      # Windows Server keeps desktop apps away from the microphone until it is allowed.
+      - name: Allow the microphone
+        shell: pwsh
+        run: |
+          foreach ($hive in "HKLM", "HKCU") {
+            foreach ($key in "microphone", "microphone\NonPackaged") {
+              $path = "${hive}:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\$key"
+              New-Item $path -Force | Out-Null
+              Set-ItemProperty $path -Name Value -Value Allow
+            }
+          }
+          Get-PnpDevice -Class AudioEndpoint | Format-Table Status, FriendlyName
+          Get-Service AudioSrv, AudioEndpointBuilder | Format-Table Status, Name
       - uses: actions/download-artifact@v8
         with:
           name: manzar-windows
